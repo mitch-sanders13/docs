@@ -1,0 +1,193 @@
+---
+title: "Connect Your Shopify Store to Keystone — Setup Guide"
+sidebarTitle: "Shopify Setup"
+description: "Install the Keystone app on your Shopify store, complete the onboarding wizard, and get your brand portal up and running in minutes."
+---
+
+Connecting Keystone to your Shopify store is the first step to managing your wholesale business. The process uses Shopify's standard OAuth flow — the same secure handshake used by every Shopify app — and takes about two minutes from start to finish. Once connected, Keystone automatically creates your brand account, configures your store's custom data fields, and sends you an invitation to your admin portal.
+
+## Before You Begin
+
+Make sure you have the following ready before you start:
+
+- An active Shopify store (any plan works; Shopify Plus is recommended for the full suite of B2B features)
+- **Owner or staff admin access** on that Shopify store — you need permission to install apps
+- The **installation link** sent to you by your Keystone account manager
+- The **admin email address** you want to use to log in to Keystone
+
+<Note>
+  Your Keystone account manager provides your installation link. It's personalized to your Shopify store domain. If you don't have it yet, reach out to your Keystone contact before proceeding.
+</Note>
+
+---
+
+## Installation Walkthrough
+
+<Steps>
+
+  <Step title="Click Your Installation Link">
+    Open the installation link your Keystone account manager sent you. It looks like this:
+
+    ```
+    https://connect.keystoneb2b.io/api/auth/install?shop=your-store.myshopify.com
+    ```
+
+    Clicking this link redirects you to Shopify's app authorization screen. You'll be asked to log in to your Shopify admin if you aren't already.
+  </Step>
+
+  <Step title="Approve Permissions in Shopify">
+    Shopify will show you a permissions screen listing everything Keystone needs access to. Review the list and click **Install app** to approve.
+
+    Keystone requests the following access in order to keep your wholesale data in sync:
+
+    | Permission | Why Keystone needs it |
+    |---|---|
+    | Read & write products | Sync your product catalog to the Keystone portal |
+    | Read & write customers | Manage buyer accounts and company data |
+    | Read & write companies | Support Shopify B2B company records |
+    | Read & write orders | Track and manage wholesale orders |
+    | Read & write draft orders | Create and manage wholesale draft orders on behalf of buyers |
+    | Read & write webhooks | Register real-time event listeners for instant data sync |
+    | Read fulfillments | Display shipment and fulfillment status to reps and buyers |
+    | Read inventory | Show live inventory levels in the portal and catalogs |
+    | Write metaobjects | Set up custom data fields in your Shopify store during onboarding |
+
+    <Warning>
+      If your Shopify account does not have app installation permissions, you'll see an access denied error. Ask your store owner to complete this step, or have them grant your staff account the "Manage apps" permission.
+    </Warning>
+  </Step>
+
+  <Step title="Complete the Onboarding Wizard">
+    After approving permissions, Shopify redirects you to the Keystone onboarding wizard. The wizard has four steps and takes about 90 seconds.
+
+    <Accordion title="Step 1 of 4 — Create Account">
+      Fill in your brand information:
+
+      | Field | What to enter | Example |
+      |---|---|---|
+      | **Brand Name** | Your brand's display name, as it will appear in the portal and on emails | `Acme Outdoors` |
+      | **Brand Slug** | A short, URL-friendly identifier — auto-generated from your brand name, but you can edit it | `acme-outdoors` |
+      | **Default Currency** | The primary currency for your wholesale pricing and reporting | `USD` |
+      | **Admin Email** | The email address that will receive your portal invitation and be set as the first Brand Admin | `wholesale@acmeoutdoors.com` |
+
+      Your **brand slug** is used to generate your catalog links (for example, `app.keystoneb2b.io/catalog/acme-outdoors/...`). Choose something clean and recognizable — you can't change it later without contacting support.
+    </Accordion>
+
+    <Accordion title="Step 2 of 4 — Review">
+      Keystone shows you a summary of everything you've entered:
+
+      - Your Shopify store domain
+      - Brand name and slug
+      - Default currency
+      - Admin email address
+
+      Double-check your admin email before continuing — this is where your portal invitation will be sent. Click **Confirm** when everything looks correct.
+    </Accordion>
+
+    <Accordion title="Step 3 of 4 — Automatic Setup">
+      This step runs automatically while you wait. Keystone provisions your account in the background:
+
+      - **Creates your brand workspace** — your dedicated environment inside Keystone, scoped to your store
+      - **Links your Shopify store** to your brand workspace so data can flow between them
+      - **Creates 16 metafield definitions** in your Shopify store — these are custom data fields that store wholesale-specific information (like price level, sales rep assignment, and shipping windows) directly on your Shopify products, orders, and customers
+      - **Creates your admin user** linked to your email address
+      - **Sends your portal invitation email** to the admin email you provided
+
+      You'll see a progress indicator while setup runs. It typically completes in under 30 seconds.
+    </Accordion>
+
+    <Accordion title="Step 4 of 4 — Complete">
+      When setup finishes, you'll see a confirmation screen with:
+
+      - Your store name and Shopify plan
+      - Number of metafield definitions created (16)
+      - Confirmation that your admin user was created
+      - A reminder to check your email for the portal invitation
+
+      You're done with the Shopify setup. Next: check your inbox and log in to your Keystone admin portal.
+    </Accordion>
+  </Step>
+
+  <Step title="Accept Your Portal Invitation">
+    Check the inbox of the admin email you entered in the wizard. You'll receive an email with the subject line **"You've been invited to join Keystone"**.
+
+    Click the link in the email to set your password. Once your password is saved, you'll be taken directly to your Keystone admin portal at [app.keystoneb2b.io](https://app.keystoneb2b.io).
+
+    <Tip>
+      The invitation link expires after 24 hours. If yours has expired, contact your Keystone account manager to have a new one sent.
+    </Tip>
+  </Step>
+
+</Steps>
+
+---
+
+## What Keystone Creates in Your Shopify Store
+
+When you complete the onboarding wizard, Keystone sets up the following in your Shopify store automatically. You don't need to configure any of this manually.
+
+**Metafield Definitions (16 total)**
+Custom data fields added to your Shopify products, orders, and customers. These store wholesale-specific data like price levels, sales rep assignments, purchase order numbers, and shipping window dates. You can see them in your Shopify Admin under **Settings → Custom data → Metafields**.
+
+**Webhook Registrations**
+Keystone registers real-time event listeners (webhooks) on your store so that any change in Shopify — a new order, a product update, a fulfillment — is instantly reflected in your Keystone portal. The following events are synced:
+
+| Event | What it tracks |
+|---|---|
+| Orders created / updated / paid / cancelled | All wholesale order activity |
+| Orders fulfilled / partially fulfilled | Fulfillment and shipping status |
+| Products created / updated | Product catalog changes |
+| Customers created / updated | Buyer account changes |
+| Draft orders created / updated | Wholesale draft order activity |
+| Fulfillments created / updated | Shipment-level tracking |
+| Refunds created | Returns and credit memos |
+
+---
+
+## Troubleshooting
+
+<Accordion title='"Access denied" error when approving permissions'>
+  **Cause:** Your Shopify staff account doesn't have permission to install apps.
+
+  **Fix:** Ask your store owner to either complete the installation themselves, or go to **Settings → Users and permissions** in Shopify and enable the "Manage and install apps and channels" permission for your account. Then try the installation link again.
+</Accordion>
+
+<Accordion title="Wizard shows an error after approval">
+  **Cause:** This is usually a session timeout or browser cookie issue (a CSRF state mismatch).
+
+  **Fix:** Clear your browser cookies, close the tab, and click your installation link again from the beginning. Don't use the browser back button during the OAuth flow.
+</Accordion>
+
+<Accordion title="Invitation email never arrived">
+  **Cause:** The email may have landed in spam, or there was a delivery delay.
+
+  **Fix:**
+  1. Check your spam or junk folder for an email from `support@keystoneb2b.io`
+  2. Make sure the email address you entered in the wizard was spelled correctly
+  3. If it's been more than 10 minutes and nothing has arrived, contact your Keystone account manager — they can trigger a new invitation
+</Accordion>
+
+<Accordion title="Metafields not visible in Shopify Admin">
+  **Cause:** Metafields were created successfully but may not appear under the default filter view.
+
+  **Fix:** Go to **Shopify Admin → Settings → Custom data → Metafields**, then change the filter to show **All** namespaces. Look for the `keystone` namespace. If nothing appears, contact your Keystone account manager.
+</Accordion>
+
+<Accordion title="Products or orders aren't syncing after setup">
+  **Cause:** Webhooks may not have finished registering, or there may be a brief propagation delay.
+
+  **Fix:** Wait a few minutes and refresh the portal. If data still isn't appearing after 15 minutes, contact support — there may be an issue with the webhook registration for your store.
+</Accordion>
+
+---
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Account Setup" icon="gear" href="/onboarding/account-setup">
+    Log in for the first time, complete your brand profile, and configure your settings.
+  </Card>
+  <Card title="Invite Your Team" icon="user-plus" href="/onboarding/inviting-users">
+    Add sales reps and buyers so they can start using the platform.
+  </Card>
+</CardGroup>

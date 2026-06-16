@@ -1,0 +1,101 @@
+---
+title: "Connect QuickBooks Online to Keystone for Invoice PDFs"
+sidebarTitle: "QuickBooks"
+description: "Connect your QuickBooks Online account to Keystone via OAuth and instantly view or download invoice PDFs from any invoice detail page."
+---
+
+Keystone's QuickBooks Online integration lets you pull invoice PDFs directly into your Keystone workspace — no switching tabs, no manual exports. Once connected, every invoice detail page gains a **View PDF** and **Download** button that fetches the document straight from QuickBooks on demand.
+
+## Before You Begin
+
+You'll need an active QuickBooks Online account with access to the invoices you want to view. The connection uses OAuth 2.0, so Keystone never stores your QuickBooks password — you authorize access directly on QuickBooks' own login page.
+
+<Warning>
+  QuickBooks access tokens expire after **100 days**. When your token expires, Keystone will prompt you to reconnect. You can also reconnect proactively at any time from **Settings → QuickBooks**.
+</Warning>
+
+## Connect Your QuickBooks Account
+
+There are two ways to start the connection — both lead through the same OAuth flow.
+
+### Method 1: From an Invoice Page
+
+<Steps>
+  <Step title="Open any invoice">
+    Go to **Invoices** in the Keystone sidebar and click on any invoice to open its detail page.
+  </Step>
+  <Step title="Click Connect QuickBooks">
+    Instead of a **View PDF** button, you'll see a **Connect QuickBooks** button. Click it to begin.
+  </Step>
+  <Step title="Authorize on QuickBooks">
+    A QuickBooks login window opens. Sign in to your QuickBooks Online account and click **Authorize** to grant Keystone access. You'll be redirected back to Keystone automatically when complete.
+  </Step>
+  <Step title="View your PDF">
+    Once connected, the invoice page reloads with the **View PDF** and **Download** buttons active. Click either one to access your document.
+  </Step>
+</Steps>
+
+### Method 2: From Settings
+
+<Steps>
+  <Step title="Go to QuickBooks Settings">
+    Navigate to **Settings → QuickBooks** (or go directly to `https://app.keystoneb2b.io/settings/quickbooks`).
+  </Step>
+  <Step title="Click Connect QuickBooks">
+    Click the **Connect QuickBooks** button on the settings page.
+  </Step>
+  <Step title="Authorize on QuickBooks">
+    Sign in to QuickBooks Online and approve the authorization request. You'll return to the Keystone settings page, where your connection status will display as active.
+  </Step>
+</Steps>
+
+<Tip>
+  Use the **Settings → QuickBooks** route if you want to verify your connection status before opening individual invoices.
+</Tip>
+
+## What You Can Do After Connecting
+
+<CardGroup cols={2}>
+  <Card title="View Invoice PDFs" icon="file-pdf" href="https://app.keystoneb2b.io/invoices">
+    Click **View PDF** on any invoice detail page to open the document in a new browser tab — no download required.
+  </Card>
+  <Card title="Download Invoice PDFs" icon="download" href="https://app.keystoneb2b.io/invoices">
+    Click **Download** to save the PDF to your device. The filename includes the invoice ID so your files stay organized.
+  </Card>
+  <Card title="Check Connection Status" icon="plug" href="https://app.keystoneb2b.io/settings/quickbooks">
+    Visit **Settings → QuickBooks** at any time to confirm your connection is active and see when it was established.
+  </Card>
+  <Card title="Disconnect" icon="plug-circle-xmark" href="https://app.keystoneb2b.io/settings/quickbooks">
+    From **Settings → QuickBooks**, click **Disconnect** to remove Keystone's access to your QuickBooks account.
+  </Card>
+</CardGroup>
+
+## Manage Your Connection
+
+All connection management happens at **Settings → QuickBooks**. From there you can:
+
+- **Check status** — see whether your connection is active or expired.
+- **Reconnect** — if your token has expired or you encounter access errors, click **Connect QuickBooks** to go through the OAuth flow again.
+- **Disconnect** — revoke Keystone's access entirely. Your QuickBooks data is not affected; Keystone simply loses the ability to fetch PDFs until you reconnect.
+
+## Troubleshooting
+
+<Accordion title="The Connect QuickBooks button doesn't do anything">
+  Your browser's popup blocker may be preventing the QuickBooks authorization window from opening. Allow popups for `app.keystoneb2b.io` in your browser settings, then try clicking the button again. If the issue persists, refresh the page first.
+</Accordion>
+
+<Accordion title="PDF viewing or downloading fails">
+  This usually means your QuickBooks connection has gone stale. Go to **Settings → QuickBooks**, disconnect, and reconnect your account. Also confirm that the invoice exists in your QuickBooks account — if it was deleted or voided in QuickBooks, Keystone cannot retrieve its PDF.
+</Accordion>
+
+<Accordion title="My connection stopped working">
+  QuickBooks access tokens expire after **100 days**. When this happens, the View PDF and Download buttons will show an error instead of the document. Go to **Settings → QuickBooks** and click **Connect QuickBooks** to issue a fresh token.
+</Accordion>
+
+<Accordion title="I reconnected but still can't see PDFs">
+  Try a hard refresh of the invoice page (Cmd+Shift+R on Mac, Ctrl+Shift+R on Windows). If the problem continues, disconnect your account from **Settings → QuickBooks**, wait 30 seconds, and reconnect. Contact Keystone support if the issue remains.
+</Accordion>
+
+<Warning>
+  If you share a Keystone account with teammates, each user must connect their own QuickBooks account individually. The connection is tied to your Keystone user, not the organization.
+</Warning>

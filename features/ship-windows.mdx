@@ -1,0 +1,108 @@
+---
+title: "How Ship Windows Work for Wholesale Buyers and Reps"
+sidebarTitle: "Ship Windows"
+description: "Ship windows let buyers choose when each product should ship, with smart defaults calculated from inventory status and prebook dates."
+---
+
+A ship window is a date range—a start date and an end date—that tells your warehouse when a particular order should leave the building. Every item a buyer adds to their cart in a catalog order carries its own ship window, and Keystone uses that window to create correctly-timed draft orders in Shopify.
+
+## Why ship windows matter
+
+Wholesale orders often mix products with different availability timelines. A buyer might want in-stock basics to ship immediately while a prebook item won't be available until next season. Ship windows let buyers express that timing per product—and let Keystone automatically split the submission into separate orders so each group ships at the right time.
+
+## Default ship window calculation
+
+When a buyer adds a product to their cart, Keystone calculates a default ship window automatically. The calculation depends on the product's inventory status:
+
+<Tabs>
+  <Tab title="In-Stock Products">
+    If the product has available inventory (quantity greater than zero), the default ship window is:
+
+    - **Start date:** today + 7 days
+    - **End date:** today + 14 days
+
+    This gives your warehouse a week to pick and pack before the order needs to be on its way.
+  </Tab>
+  <Tab title="Prebook Products">
+    If the product has no available inventory but carries a prebook tag, Keystone reads the prebook date from the tag and sets the ship window relative to that date:
+
+    - **Start date:** prebook date + 14 days
+    - **End date:** prebook date + 21 days
+
+    The prebook tag must follow this exact format on the Shopify product:
+
+    ```
+    Prebook Start: MM/DD/YYYY
+    ```
+
+    For example, a tag of `Prebook Start: 03/15/2026` results in a default ship window of April 14–21, 2026.
+
+    <Note>
+      Prebook tags are set on the Shopify product, not inside Keystone. Make sure your product tags match the exact `Prebook Start: MM/DD/YYYY` format, including the colon and space.
+    </Note>
+  </Tab>
+</Tabs>
+
+## How buyers select ship windows
+
+Buyers interact with ship windows in two places during a catalog order:
+
+### On the product card
+
+Each product card in the buyer-facing catalog shows a compact ship window picker below the quantity controls. The picker displays the calculated default and lets the buyer adjust the dates before adding the item to their cart.
+
+### In the cart
+
+After adding items, the buyer opens their cart. Items are **grouped by ship window**, so the cart might look like this:
+
+```
+Ship: Jan 12 – Jan 19, 2026  (2 items)
+  └─ Product A
+  └─ Product B
+
+Ship: Apr 14 – Apr 21, 2026  (1 item)
+  └─ Product C (Prebook)
+```
+
+Each item's ship window can be edited directly in the cart. When a buyer changes a ship window, the cart automatically regroups to reflect the new arrangement.
+
+### Ship window constraints
+
+Buyers can **only select dates on or after the calculated default**. They can push a ship window later—for example, to delay a shipment until their store is ready to receive it—but they cannot select a date earlier than the minimum allowed window. This protects your fulfillment schedule and prevents orders from being promised for dates the warehouse can't meet.
+
+## How ship windows create separate orders
+
+When a buyer clicks **Review Order**, Keystone groups the cart items by their unique ship windows. Each distinct ship window becomes a **separate pending order**:
+
+- Each order has its own ship date start and end, line items, and PO number.
+- If the buyer has set a single base PO number, Keystone appends a numeric suffix for each order (e.g., `PO-1234-1`, `PO-1234-2`).
+- All pending orders are processed by Keystone's order pipeline and become individual Shopify draft orders, each carrying the ship window dates so your fulfillment team can filter and prioritize by ship date.
+
+<Note>
+  A buyer submitting one cart with three different ship windows creates three separate draft orders in Shopify—one per window. Each draft order is independent and can be approved or edited individually.
+</Note>
+
+## Ship windows in Shopify
+
+Once processed, ship window dates are saved with each Shopify draft order so your fulfillment team can filter and prioritize orders by ship date in Shopify or your warehouse management system.
+
+## Tips for brand admins
+
+<Tip>
+  Tag prebook products in Shopify before publishing your catalog. If a prebook tag is missing or formatted incorrectly, Keystone will treat the product as out-of-stock and may not calculate the correct default ship window.
+</Tip>
+
+<Warning>
+  The prebook tag format is case-sensitive and must match exactly: `Prebook Start: MM/DD/YYYY`. A tag like `Prebook: 03/15/2026` or `prebook start: 03/15/2026` will not be recognized.
+</Warning>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Catalogs" icon="book-open" href="/features/catalogs">
+    Overview of the catalog workflow from build to buyer order.
+  </Card>
+  <Card title="Catalog Builder" icon="hammer" href="/features/catalog-builder">
+    Build and publish the catalog buyers use to select products.
+  </Card>
+</CardGroup>

@@ -1,0 +1,204 @@
+---
+title: "Build Targeted Email Campaigns with Keystone"
+sidebarTitle: "Campaign Builder"
+description: "Use the flexible campaign builder to combine audience filters and email content blocks into precisely targeted wholesale email campaigns — no code required."
+---
+
+The flexible campaign builder gives you full control over who receives your campaign and what they see in their inbox. Instead of locking you into a single campaign type, it lets you layer filters to define your exact audience, then assemble an email from modular content blocks — all through a guided four-step wizard. You can reach a specific product segment in a specific state, or combine sales performance filters with reorder timing to send a highly targeted message that feels personal at scale.
+
+Navigate to [/campaigns/flexible/new](https://app.keystoneb2b.io/campaigns/flexible/new) to open the flexible builder. To use the classic four-type builder instead, go to [/campaigns/new](https://app.keystoneb2b.io/campaigns/new).
+
+## The 4-Step Wizard
+
+<Steps>
+  <Step title="Campaign Details">
+    Give your campaign a name for internal reference, then write the subject line and preview text that your buyers will see in their inbox.
+
+    - **Campaign Name** — used only inside Keystone; your customers never see this.
+    - **Subject Line** — the headline of your email. Keep it under 60 characters for best deliverability.
+    - **Preview Text** — the snippet that appears beneath the subject line in most email clients. Use it to extend your subject or add urgency.
+
+    <Tip>
+      Strong subject lines are specific. "Your top 5 products from last quarter" outperforms "Check out our products" for wholesale buyers who respond to relevance.
+    </Tip>
+  </Step>
+
+  <Step title="Target Audience">
+    Build your audience by adding filters from the filter palette on the left. Each filter narrows (or expands) the set of customers who will receive the campaign.
+
+    Add as many filters as you need. Use **AND** logic to require all conditions to be true, or **OR** logic to include customers who match any one of them.
+
+    Keystone shows you a live **eligible customer count** as you configure your filters, so you always know the reach of your campaign before you send.
+
+    <Note>
+      Customers who have unsubscribed are automatically excluded from the eligible audience regardless of your filter settings.
+    </Note>
+  </Step>
+
+  <Step title="Email Content">
+    Add content blocks from the block palette on the left to compose your email body. Each block pulls live data from Keystone — product images, pricing, purchase history — so every email is personalized to that specific buyer.
+
+    Use the up and down arrows to reorder blocks. Each block is independently configurable: set how many products to show, whether to display pricing, and which category or SKUs to feature.
+  </Step>
+
+  <Step title="Preview & Launch">
+    Review a summary of your campaign configuration, including the total eligible audience count, your filter settings, and the content blocks in your email.
+
+    Choose **Launch Campaign** to send immediately, or **Save as Draft** to return and finalize later. You can also make last-minute manual adjustments to the audience list on this step before sending.
+  </Step>
+</Steps>
+
+---
+
+## Audience Filters Reference
+
+Filters determine which customers are included in your campaign's audience. Combine multiple filters to create precise segments.
+
+<Accordion title="Days Since Order">
+  Targets customers based on how many days have passed since their last invoice. Use this to catch buyers who are approaching or past their typical reorder window.
+
+  **Configure:** Set a minimum and/or maximum number of days. For example, set minimum to `60` to reach anyone who hasn't ordered in over two months.
+</Accordion>
+
+<Accordion title="Sales YTD">
+  Filters customers by their total sales with your brand in the current calendar year. Use this to target high-value accounts or customers who haven't yet hit a spend threshold.
+
+  **Configure:** Set a minimum and/or maximum dollar amount for year-to-date sales.
+</Accordion>
+
+<Accordion title="Sales Range">
+  Filters customers by total sales within a custom date range you define. More flexible than Sales YTD when you want to look at a specific quarter, season, or promotional period.
+
+  **Configure:** Choose a start and end date and set minimum/maximum sales thresholds for that window.
+</Accordion>
+
+<Accordion title="Growth Status">
+  Segments customers by how their purchase volume is trending — growing, declining, or inactive. Use this to send targeted messages to each group: encourage growing accounts, re-engage declining ones, or flag inactive accounts for follow-up.
+
+  **Configure:** Select one or more growth statuses: `growing`, `shrinking`, or `inactive`.
+</Accordion>
+
+<Accordion title="Order Needed">
+  Targets customers who are predicted to need a reorder based on their historical purchase cadence. Keystone analyzes each account's buying cycle and flags those that are likely due for their next order — the same reorder prediction logic that powers the classic Reorder Cadence campaign type.
+
+  **Configure:** Toggle to include only customers where Keystone has flagged an order as likely needed.
+</Accordion>
+
+<Accordion title="Customer Tier">
+  Filters by the customer tier or segment assigned to each account in Keystone. Use this to send premium messaging to top-tier accounts or targeted promotions to a specific segment.
+
+  **Configure:** Select one or more customer tiers from your brand's tier list.
+</Accordion>
+
+<Accordion title="Has Ordered Product">
+  Targets customers who have previously purchased a specific SKU. Use this to promote accessories, complements, or restocks to buyers you know are already familiar with a product.
+
+  **Configure:** Enter one or more SKUs. Keystone matches customers who have ordered any of the listed products.
+</Accordion>
+
+<Accordion title="Order Frequency">
+  Filters customers by how often they place orders — frequent buyers versus occasional purchasers. Use this to tailor messaging cadence to account behavior.
+
+  **Configure:** Set minimum and/or maximum order counts over a defined period.
+</Accordion>
+
+<Accordion title="Geographic Location">
+  Targets customers in specific U.S. states or regions. Use this for regional promotions, trade show follow-ups, or launches available only in certain markets.
+
+  **Configure:** Select one or more states or regions from the dropdown.
+</Accordion>
+
+<Accordion title="Rep Assignment">
+  Filters customers by the sales rep assigned to their account. Brand admins can use this to build campaigns scoped to a specific rep's territory.
+
+  **Configure:** Select one or more reps from your team. Sales reps using the builder always see this filter pre-applied to their own accounts.
+</Accordion>
+
+---
+
+## AND vs. OR Filter Logic
+
+When you add multiple filters, you control how they combine.
+
+<Tabs>
+  <Tab title="AND Logic">
+    The customer must meet **every** filter condition to be included in the audience.
+
+    **Example:** Days Since Order ≥ 60 **AND** Sales YTD ≥ $5,000
+
+    This gives you a small, high-precision audience — only customers who are overdue *and* are high-value accounts.
+  </Tab>
+  <Tab title="OR Logic">
+    The customer must meet **at least one** filter condition to be included.
+
+    **Example:** Growth Status = "shrinking" **OR** Days Since Order ≥ 90
+
+    This gives you a broader audience — any customer showing signs of disengagement, captured through multiple signals.
+  </Tab>
+</Tabs>
+
+You can mix AND and OR logic across different filters in the same campaign to build layered audience logic.
+
+---
+
+## Email Content Blocks Reference
+
+Content blocks assemble the body of your email. Each block pulls real product and order data personalized to each recipient.
+
+<Accordion title="Last Products">
+  Shows the products the customer most recently purchased. This is ideal for reorder prompts — it reminds buyers exactly what they bought and surfaces familiar SKUs.
+
+  **Configure:** Set how many products to display (e.g., 3–5). Toggle pricing on or off.
+</Accordion>
+
+<Accordion title="Top Sellers">
+  Displays your brand's top-selling products by revenue, either overall or specific to that customer's own purchase history. Great for driving reorders of proven performers.
+
+  **Configure:** Set how many products to display and the time window used to calculate top sellers. Toggle pricing on or off.
+</Accordion>
+
+<Accordion title="New Products">
+  Shows products added to your catalog since the customer's last order. This is an effective way to introduce new inventory to existing buyers without a separate announcement campaign.
+
+  **Configure:** Set how many products to display. Toggle pricing on or off.
+</Accordion>
+
+<Accordion title="Category Products">
+  Surfaces products from a specific category you choose. Use this for seasonal or promotional sends where you want to highlight a particular line.
+
+  **Configure:** Select one or more product categories. Set how many products to display per category. Toggle pricing on or off.
+</Accordion>
+
+<Accordion title="Custom Products">
+  Manually select specific SKUs to feature in the email. Use this when you want complete control over the product mix — for a curated collection, a clearance push, or a new launch.
+
+  **Configure:** Enter the SKUs you want to feature. Set the display order. Toggle pricing on or off.
+</Accordion>
+
+---
+
+## Manual Audience Overrides
+
+After your filters generate an audience, you can manually adjust who receives the campaign before sending.
+
+- **Include a customer** — adds a specific customer to the send list even if they don't match your filter criteria.
+- **Exclude a customer** — removes a specific customer from the send list even if they do match your criteria.
+
+Use overrides for edge cases: a customer who requested not to receive a specific type of campaign, a new account you want to include before their data is fully populated, or a key account requiring a personal call instead of an email.
+
+<Warning>
+  Manual includes do not bypass unsubscribes. If a customer has unsubscribed from Keystone campaign emails, they cannot be added back via a manual include.
+</Warning>
+
+---
+
+## Saving and Status
+
+Every campaign is saved with one of two statuses:
+
+| Status | Meaning |
+|---|---|
+| **Draft** | Saved but not yet sent. You can continue editing at any time. |
+| **Active** | Has been launched. Execution history and analytics are available. |
+
+You can duplicate any existing campaign — draft or active — to use it as a starting point for a new one. This is useful for recurring campaigns like seasonal sends or monthly reorder reminders.

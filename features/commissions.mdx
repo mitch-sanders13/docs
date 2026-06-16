@@ -1,0 +1,105 @@
+---
+title: "Track Sales Rep Commissions Over 13 Months"
+sidebarTitle: "Commissions"
+description: "The Commissions Report shows a rolling 13-month matrix of commission payouts by rep, with invoice-level drill-down and CSV export for reconciliation."
+---
+
+The Commissions Report gives brand admins a clear, historical view of what each sales rep has earned in commission over the last 13 months. All calculations happen automatically based on each rep's commission rate and their invoiced net sales — no spreadsheet required.
+
+<Warning>
+  The Commissions Report is visible only to **brand admins**. Sales reps and account users cannot access this report. If you navigate directly to the URL without brand-admin permissions, you will see an **Access Denied** message.
+</Warning>
+
+## Opening the report
+
+Navigate to **Reports → Commissions Report** in the sidebar. The report loads a scrollable matrix showing the last 13 months of commission data — the current month plus the 12 months before it.
+
+## Reading the matrix
+
+The matrix is organized with **sales reps on the Y-axis** (rows) and **months on the X-axis** (columns), formatted as "Oct 24", "Nov 24", and so on in chronological order.
+
+Each cell shows the **commission payout** for that rep in that month, formatted as a dollar amount to the cent. Row totals appear at the end of each rep's row, and column totals appear at the bottom of each month's column, with a grand total in the bottom-right corner.
+
+### How commission is calculated
+
+Keystone calculates each cell using a straightforward formula:
+
+```
+commission_payout = net_sales × commission_rate
+```
+
+- **Net sales** is the invoiced amount for that rep in that month, excluding shipping line items. Credit memos are included as negative amounts, which reduces both net sales and the resulting commission payout.
+- **Commission rate** is a percentage set on each rep's profile (for example, `0.10` for 10%). If a rep's commission rate is not set, their payout will show as $0.
+
+<Note>
+  To update a rep's commission rate, a brand admin must edit the rate on that rep's partner profile. Changes take effect on the next data refresh.
+</Note>
+
+## Drilling down into a rep's invoices
+
+Click any **sales rep name** in the first column to open a detailed invoice breakdown for that rep.
+
+<Steps>
+  <Step title="Click the rep name">
+    Click any rep's name in the leftmost column of the matrix. A modal opens showing their invoice history.
+  </Step>
+  <Step title="Select a month tab">
+    The modal is organized into tabs — one per month. Click a tab to see all invoices billed in that period.
+  </Step>
+  <Step title="Review invoice details">
+    Each month's tab shows:
+    - Total invoice count for the month
+    - Net sales total and commission payout total
+    - A table of individual invoices with invoice number, date, customer name, net sales amount, and calculated commission payout
+    - **Credit Memo** badges on any negative-amount entries
+  </Step>
+  <Step title="Open an invoice (optional)">
+    Click the **View** button next to any invoice to navigate directly to that invoice's detail page in Keystone.
+  </Step>
+</Steps>
+
+## Refreshing the data
+
+Keystone caches commission data for up to five minutes to reduce load on the database. If you need the latest numbers immediately — for example, after a rep's commission rate has just been updated — click the **Refresh** button in the top-right corner of the report. This bypasses the cache and pulls fresh data directly from the database.
+
+## Exporting commission data
+
+The Commissions Report offers two export formats to support reconciliation and further analysis.
+
+<Tabs>
+  <Tab title="Raw Data CSV">
+    Click **Raw Data** to download a flat CSV containing every row from the report. This file includes:
+    - Net sales per rep per month
+    - Commission rate applied
+    - Commission payout
+    - Invoice count
+    - Report metadata (start date, end date, generation date)
+
+    Use raw data when you need to load commission figures into an external system or build a custom pivot table.
+  </Tab>
+  <Tab title="Matrix CSV">
+    Click **Matrix** to download a CSV that mirrors the on-screen layout, with months as column headers and reps as rows. The Matrix export includes two sections:
+    1. **Net Sales** — the invoiced base before commission is applied
+    2. **Commission Payout** — the calculated commission amounts
+
+    Row and column totals are included. Use the Matrix export for sharing in Excel or Google Sheets without reformatting.
+  </Tab>
+</Tabs>
+
+## What the report includes and excludes
+
+<Accordion title="Which months does the report cover?">
+  The report always shows a rolling 13-month window: the current calendar month plus the 12 months immediately before it. You cannot select a custom date range from within the report.
+</Accordion>
+
+<Accordion title="Are credit memos included?">
+  Yes. Credit memos appear as negative amounts in the same month they were issued. They reduce that month's net sales total and the resulting commission payout accordingly.
+</Accordion>
+
+<Accordion title="Does the report include shipping revenue?">
+  No. Shipping line items are excluded from net sales wherever invoice detail lines are available. For invoices that lack detail lines, Keystone falls back to the full parent invoice amount, which may include shipping in rare cases.
+</Accordion>
+
+<Accordion title="Why is a rep's commission showing as $0?">
+  A $0 commission payout typically means the rep's commission rate has not been set on their profile. Ask a brand admin to confirm the rate is populated in the rep's partner record.
+</Accordion>

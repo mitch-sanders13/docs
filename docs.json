@@ -1,0 +1,104 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "Keystone",
+  "theme": "almond",
+  "logo": {
+    "light": "https://media.brand.dev/37e765aa-ec86-4084-96a8-2b94a12ce0a8.png",
+    "dark": "https://media.brand.dev/37e765aa-ec86-4084-96a8-2b94a12ce0a8.png"
+  },
+  "favicon": "https://media.brand.dev/76656b5d-ded0-48ce-9ca4-9cf1769bdc70.png",
+  "colors": {
+    "primary": "#768ca4",
+    "light": "#0c04cc",
+    "dark": "#fc5c63"
+  },
+  "navbar": {
+    "primary": {
+      "type": "button",
+      "label": "Go to App",
+      "href": "https://app.keystoneb2b.io"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Getting Started",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "user-roles"
+            ]
+          },
+          {
+            "group": "Onboarding",
+            "pages": [
+              "onboarding/shopify-setup",
+              "onboarding/account-setup",
+              "onboarding/inviting-users"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/quickbooks",
+              "integrations/zapier",
+              "integrations/netsuite"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Features",
+        "groups": [
+          {
+            "group": "Orders & Invoices",
+            "pages": [
+              "features/orders-overview",
+              "features/draft-orders",
+              "features/sales-orders",
+              "features/invoices",
+              "features/returns"
+            ]
+          },
+          {
+            "group": "Catalogs & Ordering",
+            "pages": [
+              "features/catalogs",
+              "features/catalog-builder",
+              "features/ship-windows",
+              "features/suggested-orders"
+            ]
+          },
+          {
+            "group": "Customers & Reps",
+            "pages": [
+              "features/accounts",
+              "features/rep-assignments",
+              "features/inventory-tracking"
+            ]
+          },
+          {
+            "group": "Campaigns",
+            "pages": [
+              "features/campaigns-overview",
+              "features/campaign-builder",
+              "features/campaign-analytics"
+            ]
+          },
+          {
+            "group": "Reports & Analytics",
+            "pages": [
+              "features/reports-overview",
+              "features/sales-reports",
+              "features/commissions",
+              "features/ai-assistant"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

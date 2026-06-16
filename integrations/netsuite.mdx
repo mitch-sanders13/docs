@@ -1,0 +1,96 @@
+---
+title: "NetSuite Data in Keystone: Invoices, Orders, and More"
+sidebarTitle: "NetSuite"
+description: "NetSuite invoice, order, customer, and product data flows into Keystone automatically so your team always works from a single, up-to-date source."
+---
+
+If your organization uses NetSuite as its ERP, Keystone can surface your NetSuite data — invoices, orders, customers, and products — directly inside the platform. There's nothing for you to export, import, or manually refresh. Once the integration is active, Keystone keeps your data in sync automatically so you can manage your wholesale business from one place.
+
+<Note>
+  The NetSuite integration is configured and maintained by your **Keystone administrator**. If you're not seeing data you expect, or if the integration hasn't been set up yet, reach out to your administrator or contact [Keystone support](mailto:support@keystoneb2b.io).
+</Note>
+
+## What Syncs from NetSuite
+
+Keystone pulls four categories of data from NetSuite:
+
+<CardGroup cols={2}>
+  <Card title="Invoices" icon="file-invoice-dollar" href="https://app.keystoneb2b.io/invoices">
+    View invoice numbers, amounts, due dates, and status. Open invoice PDFs directly from the Invoices section without leaving Keystone.
+  </Card>
+  <Card title="Orders" icon="box" href="https://app.keystoneb2b.io/orders">
+    See purchase and sales orders synced from NetSuite, including line items, quantities, and fulfillment status.
+  </Card>
+  <Card title="Customers" icon="building" href="https://app.keystoneb2b.io/customers">
+    Access your full customer list with contact details and account history — the same records you manage in NetSuite, available inside Keystone.
+  </Card>
+  <Card title="Products" icon="tag" href="https://app.keystoneb2b.io/products">
+    Browse your product catalog as maintained in NetSuite, including item codes, descriptions, and pricing.
+  </Card>
+</CardGroup>
+
+## Where to Find Your NetSuite Data
+
+Once the integration is active, your NetSuite data appears throughout Keystone's standard navigation — there's no separate "NetSuite" section to look for.
+
+| Data Type | Where to Find It in Keystone |
+|---|---|
+| Invoices | **Invoices** in the main sidebar |
+| Orders | **Orders** in the main sidebar |
+| Customers | **Customers** in the main sidebar |
+| Products | **Products** in the main sidebar |
+
+All records display the same information you'd see in NetSuite. You can search, filter, and sort within each section just as you would with any other Keystone data.
+
+## Viewing Invoice PDFs
+
+NetSuite-sourced invoices include a **View PDF** button on each invoice detail page. Click it to open the original NetSuite invoice PDF in a new browser tab, or click **Download** to save a copy to your device.
+
+<Tip>
+  If the PDF buttons are grayed out or not visible on an invoice, the PDF hasn't been generated in NetSuite yet. Contact the person in your organization who manages NetSuite to confirm the invoice was finalized.
+</Tip>
+
+## Sync Frequency
+
+Keystone syncs data from NetSuite on a scheduled basis managed by your administrator. Most organizations sync at least once per day, though your administrator may configure more frequent updates depending on your workflow.
+
+<Note>
+  Real-time sync is not currently available for NetSuite data. If you've just created or updated a record in NetSuite and don't see it in Keystone yet, it will appear after the next scheduled sync runs. Contact your administrator if you need to know your organization's sync schedule.
+</Note>
+
+## What to Do If Data Is Missing
+
+If you expect to see a record in Keystone but can't find it, work through these steps:
+
+<Steps>
+  <Step title="Confirm the record exists in NetSuite">
+    Log in to NetSuite and verify the invoice, order, customer, or product is there and has been saved (not in draft or pending approval).
+  </Step>
+  <Step title="Wait for the next sync">
+    If the record was recently created or updated in NetSuite, it may not have synced to Keystone yet. Check back after the next scheduled sync window.
+  </Step>
+  <Step title="Search with different terms">
+    Try searching by invoice number, customer name, or order ID directly in the relevant Keystone section. Sometimes records appear under a slightly different name than expected.
+  </Step>
+  <Step title="Contact your Keystone administrator">
+    If the record is confirmed in NetSuite but still missing from Keystone after a full sync cycle, your administrator can check the sync logs and resolve any errors.
+  </Step>
+</Steps>
+
+## Frequently Asked Questions
+
+<Accordion title="Can I edit NetSuite records from inside Keystone?">
+  No. Keystone displays NetSuite data in read-only mode. To make changes — updating a customer address, modifying an order, or editing a product — you must do so directly in NetSuite. Your changes will appear in Keystone after the next sync.
+</Accordion>
+
+<Accordion title="Why do some invoices show without a PDF?">
+  A PDF is only available for invoices that have been finalized and rendered in NetSuite. Draft invoices or invoices that were created but never sent may not have a PDF attached. If you need a PDF for a specific invoice, confirm with your NetSuite administrator that the document has been generated on the NetSuite side.
+</Accordion>
+
+<Accordion title="Does Keystone sync all NetSuite records or just some?">
+  Your Keystone administrator configures which records sync and from which NetSuite subsidiaries or accounts. If you're missing data that you believe should be included, ask your administrator to review the sync configuration.
+</Accordion>
+
+<Accordion title="Who do I contact if the sync is broken?">
+  Start with your internal Keystone administrator — they have access to sync logs and can diagnose most issues. If the problem requires Keystone's involvement, your administrator can open a support ticket at [support@keystoneb2b.io](mailto:support@keystoneb2b.io).
+</Accordion>

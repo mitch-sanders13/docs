@@ -1,0 +1,79 @@
+---
+title: "Assign and Manage Sales Rep Accounts and Territories"
+sidebarTitle: "Rep Assignments"
+description: "Assign sales reps to wholesale accounts to control data visibility, power campaign filters, and track rep-level performance and commissions."
+---
+
+Rep assignments are the connective tissue between your sales team and your customer accounts in Keystone. Every account can have one sales rep assigned to it, and that assignment drives what the rep sees when they log in, which accounts appear in campaign audiences, and how revenue is attributed in reports and commission calculations. Keeping rep assignments accurate ensures every part of the platform reflects your real sales territory structure.
+
+## Why Rep Assignments Matter
+
+Assigning reps to accounts is not just an organizational detail — it has downstream effects across the entire platform.
+
+<CardGroup cols={2}>
+  <Card title="Data Visibility" icon="eye">
+    When a rep logs in, they only see the accounts assigned to them. No configuration needed — Keystone enforces this automatically through role-based access control.
+  </Card>
+  <Card title="Campaign Audiences" icon="bullhorn">
+    When building a campaign, you can filter the audience by assigned rep. This lets you send targeted messages to only the accounts in a specific territory without building a manual list.
+  </Card>
+  <Card title="Sales Reports" icon="chart-bar">
+    Rep-level summaries in your reports pull directly from account assignments. Net sales, order counts, and revenue growth are all broken down by rep based on their current account roster.
+  </Card>
+  <Card title="Commission Calculations" icon="sack-dollar">
+    Net sales are tracked per rep using their assigned accounts. Accurate assignments ensure each rep's commission is calculated against the right revenue.
+  </Card>
+</CardGroup>
+
+<Note>
+  Brand admins always see all accounts, regardless of rep assignments. The rep filter on the Accounts page lets admins drill into any rep's territory without being restricted to a subset.
+</Note>
+
+## How Reps See Their Accounts
+
+When a sales rep logs into Keystone, the Accounts page automatically shows only the accounts assigned to them. The **Sales Rep** filter is hidden from their view — there's nothing to filter since the list is already scoped to their territory.
+
+Reps have full access to all tabs within their assigned account detail pages, including orders, invoices, shipments, inventory, and contacts. They cannot view or access accounts outside their assignment.
+
+## Assigning or Reassigning a Rep
+
+You assign and reassign reps from the account detail page. Only brand admins can change rep assignments.
+
+<Steps>
+  <Step title="Open the account detail page">
+    Navigate to **Accounts** and click the customer you want to update, or go directly to `/accounts/:id`.
+  </Step>
+  <Step title="Locate the assigned rep field">
+    In the **Account Overview** panel (top left of the detail page), find the **Assigned Sales Rep** field showing the current assignment.
+  </Step>
+  <Step title="Select a new rep">
+    Click the rep field or the edit control next to it to open the rep selector. Choose the rep you want to assign from the dropdown list of available reps on your account.
+  </Step>
+  <Step title="Save the change">
+    Confirm the selection. The assignment updates immediately — the previous rep loses visibility into this account and the newly assigned rep gains it.
+  </Step>
+</Steps>
+
+<Warning>
+  Reassigning a rep takes effect immediately. The previous rep will no longer see this account when they log in. Make sure any open tasks, notes, or pending orders for that account are handed off before you reassign.
+</Warning>
+
+## Rep Assignments and Campaign Filtering
+
+When you build a campaign in Keystone, the audience builder includes a **Sales Rep** filter. Selecting a rep scopes the campaign to only the accounts currently assigned to that rep.
+
+This is useful when:
+
+- A rep is hosting a regional promotion and only wants to reach their accounts.
+- You're running a check-in campaign and want to assign follow-up by territory.
+- You need to A/B test messaging across different rep territories.
+
+Because the filter reads live assignment data, you don't need to maintain separate audience lists — updating rep assignments automatically updates who falls into that audience the next time you filter by rep.
+
+## Rep Assignments and Commission Reports
+
+Net sales are tracked per rep based on account assignments at the time orders are processed. Your commission and sales summary reports aggregate revenue at the rep level, giving you a clean breakdown of each rep's contribution.
+
+<Tip>
+  If a rep's territory changes mid-month, note the effective date before reassigning accounts. Historical orders already attributed to the previous rep's period will not be retroactively moved — only new orders after the reassignment will count toward the newly assigned rep.
+</Tip>

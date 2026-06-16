@@ -1,0 +1,123 @@
+---
+title: "Review and Submit AI-Suggested Reorders for Buyers"
+sidebarTitle: "Suggested Orders"
+description: "Keystone generates suggested reorders from each buyer's past purchase history so reps can quickly start conversations and submit timely restock orders."
+---
+
+Suggested Orders are pre-built order recommendations that Keystone generates based on each buyer account's historical ordering patterns. Instead of starting a reorder conversation from scratch, a sales rep or buyer can open a suggested order, review the recommended products and quantities, make any adjustments, and submit—turning a time-consuming outreach call into a fast, data-backed order.
+
+## What suggested orders are
+
+Keystone analyzes past order data for each account and surfaces a curated list of products the buyer is likely to need based on what they've ordered before, how often they reorder, and typical quantities. These recommendations are packaged as **Suggested Orders**—named, dated cards that appear on the Suggested Orders page.
+
+Suggested orders can be created by:
+
+- **Brand admins** — company-wide recommendations visible to all reps and buyers (shown as *Brand Suggested Orders*)
+- **Sales reps** — account-specific recommendations a rep creates for their own accounts (shown as *My Suggested Orders* for reps, *Rep Created* for brand admins)
+
+## Finding suggested orders
+
+Navigate to **Suggested Orders** in the sidebar. The page is organized into two sections:
+
+<CardGroup cols={2}>
+  <Card title="Brand Suggested Orders" icon="sparkles">
+    Curated product lists created by your brand team. Visible to all reps and buyers. Ideal for seasonal promotions, new arrivals, or hero SKUs you want every account to carry.
+  </Card>
+  <Card title="My Suggested Orders" icon="user">
+    Orders you've created for specific accounts (reps only). Only you and brand admins can see these. Use them to build account-specific reorder conversations.
+  </Card>
+</CardGroup>
+
+Each suggested order card shows:
+
+- **Product count** and **total units** recommended
+- **Availability date** — when the order becomes active
+- **End date** — the last date buyers can submit the order (if set)
+- **First ship date** — the earliest date the order can ship
+- **Product image previews** — a quick visual of the top four SKUs
+
+## Loading a suggested order into your cart
+
+Click any suggested order card to load it into the catalog order flow. Keystone populates your cart with the recommended line items and opens the cart drawer so you can review everything before submitting.
+
+<Steps>
+  <Step title="Select a customer (reps only)">
+    If you are a sales rep, choose the customer account you are placing the order for. Buyers logged in directly skip this step—Keystone automatically identifies their account.
+  </Step>
+  <Step title="Choose a shipping address">
+    Select the delivery address for this order from the customer's saved addresses.
+  </Step>
+  <Step title="Review and edit items">
+    The suggested line items load into an editable table. You can:
+
+    - **Adjust quantities** — change the recommended quantity for any item
+    - **Remove items** — delete any product that isn't relevant for this order
+    - **Add products** — search for additional SKUs to include beyond the suggestion
+
+    Pricing is automatically adjusted to the customer's price level and discount percentage.
+  </Step>
+  <Step title="Set order details">
+    Enter a ship window (start and end date) and an optional PO number. The earliest allowed ship date is determined by the suggested order's **first available date**, if set.
+  </Step>
+  <Step title="Confirm and submit">
+    Review the final order summary—customer, ship window, item count, unit total, and estimated total—then click **Submit Order**. The order is created as a pending order in Keystone and enters the standard fulfillment pipeline.
+  </Step>
+</Steps>
+
+## What happens after submission
+
+Submitting a suggested order creates a **Pending Order** in Keystone, which is then processed by the order pipeline:
+
+```
+Suggested Order → Pending Order → Draft Order (Shopify) → Sales Order
+```
+
+The order carries a `source: suggested_order` validation tag so your team can identify which orders originated from the Suggested Orders feature.
+
+## Creating a suggested order
+
+Brand admins and sales reps can create new suggested orders manually. Click **Create Suggested Order** in the top-right corner of the Suggested Orders page to open the creation dialog.
+
+<Steps>
+  <Step title="Name and describe the order">
+    Give the suggested order a clear name (e.g., "Summer Restock – Core SKUs") and an optional description that helps buyers understand what the order is for.
+  </Step>
+  <Step title="Set availability dates">
+    Choose the date range during which the suggested order should be visible and actionable. Set a **first available date** if the order shouldn't ship before a certain date.
+  </Step>
+  <Step title="Add line items">
+    Add the SKUs and recommended quantities you want to include. Each line item can include a product image, which appears in the card preview on the Suggested Orders page.
+  </Step>
+  <Step title="Save">
+    Save the suggested order. It immediately appears in the appropriate section of the Suggested Orders page for the reps and buyers who have access.
+  </Step>
+</Steps>
+
+## Editing and deleting suggested orders
+
+Sales reps can edit or delete their own suggested orders using the **Edit** (pencil) and **Delete** (trash) icon buttons on each card. Brand admins can view all rep-created orders but cannot edit or delete orders created by reps.
+
+<Note>
+  Deleting a suggested order is permanent and cannot be undone. Orders that buyers have already submitted from the suggestion are not affected—they remain in the order pipeline.
+</Note>
+
+## Tips
+
+<Tip>
+  Use suggested orders as a conversation starter with accounts that haven't ordered recently. Load the suggestion into your cart, adjust quantities based on the account's current inventory, and submit on their behalf—or send them the link to review and submit themselves.
+</Tip>
+
+<Tip>
+  Set an **end date** on brand suggested orders tied to promotions or seasonal windows so buyers can't submit them after the offer expires.
+</Tip>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Catalogs" icon="book-open" href="/features/catalogs">
+    Build and share product catalogs for buyers to order directly.
+  </Card>
+  <Card title="Ship Windows" icon="truck" href="/features/ship-windows">
+    Understand how delivery timing is set when submitting orders.
+  </Card>
+</CardGroup>

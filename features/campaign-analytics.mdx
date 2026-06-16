@@ -1,0 +1,147 @@
+---
+title: "Track Campaign Performance and Email Engagement"
+sidebarTitle: "Campaign Analytics"
+description: "Monitor delivery, open, and click rates for every campaign you send. Keystone logs each execution separately so you can track performance over time."
+---
+
+Every time you send a campaign, Keystone records the results as a new execution and makes the data available in the campaign's analytics dashboard. You don't need any third-party tools — delivery tracking, open rates, and click-through data are built in. Use analytics to understand which campaigns are resonating with your buyers, identify segments that need a different approach, and steadily improve how you communicate with your wholesale accounts.
+
+To view analytics for a campaign, navigate to [/campaigns](https://app.keystoneb2b.io/campaigns), find the campaign in your list, and select **Analytics**. The URL pattern is `/campaigns/:id/analytics`.
+
+---
+
+## Metrics Tracked
+
+Keystone tracks four core metrics for every campaign execution.
+
+<CardGroup cols={2}>
+  <Card title="Delivery Rate" icon="circle-check">
+    The percentage of sent emails that were successfully delivered to recipients' inboxes. A low delivery rate may indicate stale or invalid email addresses in your customer list.
+  </Card>
+  <Card title="Open Rate" icon="envelope-open">
+    The percentage of delivered emails that were opened by the recipient. Open rate is the primary signal of whether your subject line and sender reputation are working.
+  </Card>
+  <Card title="Click Rate" icon="cursor-arrow-rays">
+    The percentage of delivered emails in which at least one link was clicked. Click rate tells you whether your email content is compelling enough to drive action.
+  </Card>
+  <Card title="Unsubscribes" icon="user-minus">
+    The count of recipients who clicked the unsubscribe link in this campaign. Unsubscribed customers are automatically removed from all future campaign sends.
+  </Card>
+</CardGroup>
+
+---
+
+## Execution History
+
+Each time you send a campaign, Keystone creates a new **execution record** — a snapshot of that send's configuration and results. This means you can send the same campaign multiple times (for example, a monthly reorder reminder) and track the performance of each individual send independently.
+
+The execution history table shows:
+
+| Column | Description |
+|---|---|
+| **Sent At** | The date and time the campaign was sent |
+| **Audience Size** | Number of customers the campaign was sent to |
+| **Delivered** | Number of emails successfully delivered |
+| **Opened** | Number of emails opened |
+| **Clicked** | Number of emails with at least one link clicked |
+| **Unsubscribed** | Number of recipients who unsubscribed from this send |
+
+<Note>
+  Execution records are read-only historical snapshots. Editing or duplicating a campaign after a send does not alter past execution records.
+</Note>
+
+---
+
+## Interpreting Your Results
+
+Use the benchmarks below as starting points for evaluating campaign performance in a B2B wholesale context. These ranges reflect typical behavior for operational and promotional emails sent to business buyers.
+
+<Tabs>
+  <Tab title="Delivery Rate">
+    **Target: 95% or higher**
+
+    A delivery rate below 90% is a signal to audit your customer email addresses. Common causes include:
+
+    - Outdated or incorrect contact emails in your account records
+    - Customers who have changed domains or roles
+    - Spam filter blocks at the recipient's mail server
+
+    Review failed deliveries in the execution detail and update contact information in the affected accounts.
+  </Tab>
+  <Tab title="Open Rate">
+    **Target: 25–45% for B2B wholesale**
+
+    Open rates for B2B buyers tend to be higher than general B2C averages because your recipients have an existing business relationship with your brand. If you're consistently below 20%:
+
+    - Revisit your subject lines — make them specific and buyer-relevant
+    - Review your send timing — mid-week mornings tend to perform well for trade buyers
+    - Ensure your sender name is recognizable (e.g., your brand name or the rep's name)
+  </Tab>
+  <Tab title="Click Rate">
+    **Target: 5–15% of delivered emails**
+
+    Click rate measures content effectiveness. If opens are healthy but clicks are low:
+
+    - Make sure each email block features products that are genuinely relevant to that buyer
+    - Add a clear, single call-to-action rather than multiple competing links
+    - Use the Last Products or Top Sellers content blocks to show familiar, high-relevance SKUs
+  </Tab>
+  <Tab title="Unsubscribes">
+    **Target: Below 0.5% per send**
+
+    A spike in unsubscribes after a particular campaign is a signal to reconsider targeting or frequency. Common causes:
+
+    - Sending too frequently to the same audience
+    - Promoting products that aren't relevant to the recipient's buying category
+    - Re-engaging dormant accounts too aggressively
+  </Tab>
+</Tabs>
+
+---
+
+## Tips for Improving Performance
+
+<Accordion title="Write subject lines that are specific to the buyer">
+  Generic subject lines like "Check out our new products" perform poorly with wholesale buyers who receive dozens of trade emails per week. Instead, reference something specific to their relationship with your brand: their product category, their buying history, or a timely opportunity. For example: "Your top 5 sellers from Q3 — ready to restock?" or "You haven't ordered in 60 days — here's what you're missing."
+</Accordion>
+
+<Accordion title="Match your content blocks to your audience filters">
+  The most effective campaigns are internally consistent. If your audience filter targets customers who are overdue for a reorder, pair it with a **Last Products** content block that shows exactly what they bought last time. If your filter targets customers who haven't tried a new SKU, pair it with a **New Products** block. Mismatched targeting and content is one of the most common causes of low click rates.
+</Accordion>
+
+<Accordion title="Keep your audience tight rather than broad">
+  Smaller, precisely targeted campaigns consistently outperform large, loosely filtered blasts in B2B contexts. Use AND logic and multiple filters in the flexible builder to narrow your audience to the customers for whom your message is genuinely timely and relevant. A campaign sent to 40 highly targeted buyers will usually outperform the same email sent to 400 loosely matched ones.
+</Accordion>
+
+<Accordion title="Use execution history to find the right send cadence">
+  Compare open and click rates across multiple executions of the same campaign. If rates decline over successive sends, you may be hitting the same audience too frequently. Try extending the gap between sends or rotating in different content blocks to keep the email feeling fresh.
+</Accordion>
+
+<Accordion title="Monitor unsubscribes by campaign type">
+  If a specific campaign type or audience segment generates consistently higher unsubscribe rates, that's a signal to adjust your approach for that group — not necessarily to stop reaching out. Consider softening the email tone, reducing frequency, or switching to a different content block mix that better matches what those buyers care about.
+</Accordion>
+
+---
+
+## Unsubscribe Handling
+
+Keystone manages unsubscribes automatically. Every campaign email includes an unsubscribe link; when a customer clicks it, they are immediately removed from all future campaign sends. You do not need to manage an exclusion list manually.
+
+<Warning>
+  Unsubscribed customers cannot be manually re-added to a campaign audience, even using the include override in the campaign builder. Respect these preferences to maintain trust with your buyers and protect your sender reputation.
+</Warning>
+
+Unsubscribe counts appear in the execution history table and in each execution's detail view. If a buyer contacts you directly and requests to be re-added to campaign emails, they need to re-opt in on their end — Keystone does not provide a mechanism for admins to reverse an unsubscribe on behalf of a customer.
+
+---
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Campaign Builder" icon="hammer" href="/features/campaign-builder">
+    Build a new flexible campaign with targeted audience filters and personalized content blocks.
+  </Card>
+  <Card title="Campaigns Overview" icon="envelope" href="/features/campaigns-overview">
+    Review the campaign types available and understand who can create and send campaigns.
+  </Card>
+</CardGroup>

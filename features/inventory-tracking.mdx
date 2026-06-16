@@ -1,0 +1,138 @@
+---
+title: "Track In-Store Inventory at Your Wholesale Accounts"
+sidebarTitle: "Inventory Tracking"
+description: "Log in-store inventory at each account by entering quantities manually or submitting photos on mobile, with confidence-rated SKU-level tracking."
+---
+
+Inventory tracking in Keystone gives you a real-time picture of what your products your buyers currently have on their shelves. For each customer account, you can log inventory counts manually by SKU or — on a mobile device — submit photos of the in-store display for AI-assisted product detection. Over time, these snapshots build a per-account inventory record that helps you and your reps identify replenishment needs, track sell-through, and prioritize outreach.
+
+Inventory tracking lives inside each account detail page under two tabs: **Enter Inventory** and **Current Inventory**.
+
+<Note>
+  **Access is role-scoped.** Brand admins can view and edit inventory for all accounts. Sales reps can view and edit inventory only for their assigned accounts. Buyers can view only their own inventory and cannot edit it.
+</Note>
+
+## Entering Inventory
+
+Open any account detail page and click the **Enter Inventory** tab. You'll see two ways to log inventory counts, depending on your device.
+
+<Tabs>
+  <Tab title="Manual Entry">
+    Manual entry is available on all devices. It shows every product SKU shipped to this account in the **last 6 months**, sorted by quantity shipped (highest first), so the most active SKUs appear at the top.
+
+    <Steps>
+      <Step title="Open the Enter Inventory tab">
+        Navigate to the account detail page and click **Enter Inventory**. The table loads all SKUs from the past 6 months of shipments to this account.
+      </Step>
+      <Step title="Find the products you want to count">
+        Use the **search bar** to filter by SKU, product name, design, or class. This is especially helpful for accounts with large assortments.
+      </Step>
+      <Step title="Enter current quantities">
+        In the **Current Qty** column, type the quantity you counted in store for each SKU. The table pre-fills any quantities that were logged in a previous session, so you only need to update what has changed.
+      </Step>
+      <Step title="Save your changes">
+        Click **Save Changes**. Keystone submits only the quantities you modified — unchanged rows are skipped. You'll see a success message confirming how many SKUs were updated.
+      </Step>
+      <Step title="Review the updated inventory">
+        Switch to the **Current Inventory** tab to see your updates reflected in the live inventory table with updated confidence levels.
+      </Step>
+    </Steps>
+
+    **Row color coding in the entry table:**
+
+    | Color | Meaning |
+    |-------|---------|
+    | 🟢 Green | Quantity was logged via manual entry |
+    | 🔵 Blue | Quantity was detected via photo/AI |
+    | 🟡 Yellow | No count logged yet (pending entry) |
+  </Tab>
+  <Tab title="Photo Upload (Mobile)">
+    The photo upload method is available on mobile and tablet devices. It's designed for reps who are physically in-store and can photograph the display to let Keystone detect products automatically.
+
+    <Steps>
+      <Step title="Open the Enter Inventory tab on your mobile device">
+        Navigate to the account detail page on your phone or tablet and tap **Enter Inventory**. A prominent **Take Photos** button appears at the top of the tab — this button is only visible on devices with a screen width under 768px.
+      </Step>
+      <Step title="Take 3 to 5 photos">
+        Tap **Take Photos** to open your device camera. Capture between **3 and 5 photos** of the in-store inventory from different angles to improve detection accuracy.
+
+        <Tip>
+          Photograph shelves straight-on with good lighting. Capture the full display area — don't zoom into individual products. Multiple angles help the system identify more SKUs.
+        </Tip>
+      </Step>
+      <Step title="Review your photo previews">
+        After each photo, a preview grid shows your captured images. You can remove any photo and retake it before submitting. The interface shows your progress (e.g., **2/3 photos**) and alerts you if you haven't yet reached the 3-photo minimum.
+      </Step>
+      <Step title="Submit your photos">
+        Tap **Submit** once you have at least 3 photos. The photos are uploaded and sent for processing. You'll see a **"Photos uploaded, processing..."** confirmation message.
+      </Step>
+      <Step title="Wait for processing to complete">
+        Keystone processes your photos to detect products and quantities. Once processing finishes, inventory counts are automatically added to this account's record and will appear in the **Current Inventory** tab.
+      </Step>
+    </Steps>
+
+    <Note>
+      Photo processing runs asynchronously — you don't need to stay on the page. Check back on the **Current Inventory** tab after a few minutes to see the results.
+    </Note>
+  </Tab>
+</Tabs>
+
+## Viewing Current Inventory
+
+Click the **Current Inventory** tab on any account detail page to see the full aggregated inventory snapshot for that account.
+
+### Summary Cards
+
+Three summary cards appear at the top of the Current Inventory tab:
+
+- **Total Items & Units** — The total number of distinct SKUs tracked and the combined unit count across all of them.
+- **Overall Confidence** — A percentage score representing the freshness of your inventory data, weighted across all SKUs by confidence level.
+- **Data Source Breakdown** — How many SKUs were logged via manual entry versus photo/AI detection.
+
+### Inventory Table
+
+The inventory table shows one row per SKU with the following columns:
+
+| Column | Description |
+|--------|-------------|
+| **SKU** | The product's unique identifier |
+| **Product Name** | The product display name |
+| **Type** | Product category or type |
+| **Quantity** | Current counted quantity on hand |
+| **Confidence** | Freshness rating for this SKU's data (see below) |
+| **Last Updated** | Date and time of the most recent count for this SKU |
+
+Use the **search bar** above the table to filter by SKU, name, or type.
+
+## Confidence Levels
+
+Every SKU in the Current Inventory view has a confidence indicator that tells you how fresh the underlying data is.
+
+<CardGroup cols={2}>
+  <Card title="🟢 High Confidence" icon="circle-check">
+    Data was recorded **less than 7 days ago**. You can rely on this count as an accurate current snapshot.
+  </Card>
+  <Card title="🟡 Medium Confidence" icon="circle-exclamation">
+    Data was recorded **7 to 30 days ago**. The count is a reasonable estimate but may not reflect recent sell-through.
+  </Card>
+  <Card title="🔴 Low Confidence" icon="circle-xmark">
+    Data was recorded **more than 30 days ago**. This count is stale — schedule an inventory update for this account.
+  </Card>
+  <Card title="Overall Score" icon="gauge">
+    The overall confidence percentage is calculated as: `((high SKUs × 100) + (medium SKUs × 50)) / total SKUs`. Aim to keep this above 80% for active accounts.
+  </Card>
+</CardGroup>
+
+<Tip>
+  Sort or filter your account list to prioritize visits to accounts where inventory confidence has dropped to **Low**. A quick manual entry or photo submission during your next in-store call brings the confidence back to High.
+</Tip>
+
+## Exporting Inventory Data
+
+From the **Current Inventory** tab, click **Export** to download a CSV of the full inventory table for that account.
+
+The CSV file is named `inventory_{customerId}_{date}.csv` and includes all columns: SKU, product name, type, quantity, confidence level, and last updated timestamp. Use this export for reporting, sharing with account managers, or importing into external tools.
+
+<Warning>
+  The export reflects inventory data at the moment you click Export. If you've just submitted a manual entry or photo upload, wait for the page to refresh and confirm the new data appears in the table before exporting.
+</Warning>

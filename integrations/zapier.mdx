@@ -1,0 +1,313 @@
+---
+title: "Automate QuickBooks Invoice Notifications with Zapier"
+sidebarTitle: "Zapier"
+description: "Build a Zapier workflow that automatically emails the assigned sales rep whenever a new QuickBooks invoice is created for one of their customers."
+---
+
+When a new invoice lands in QuickBooks, your sales reps should know about it immediately — not hours later. Keystone exposes a webhook that Zapier can call to look up which rep is assigned to any given customer. Combine that with a QuickBooks trigger and an email action, and you have a four-step Zap that routes invoice notifications to the right person every time, automatically.
+
+## How It Works
+
+The workflow runs in this order:
+
+1. **QuickBooks** detects a new invoice and passes the customer's name and email to Zapier.
+2. **Zapier** sends that customer info to Keystone's rep-lookup webhook, which returns the assigned rep's name and email address.
+3. A **Filter** step (optional but recommended) stops the Zap if no rep is assigned to that customer.
+4. **Email** sends the invoice details directly to the rep.
+
+## Before You Begin
+
+You'll need:
+
+- A Zapier account (any plan that includes **Webhooks by Zapier** — available on paid plans).
+- Your QuickBooks Online account connected to Zapier.
+- Your **Keystone API key**. Contact your Keystone administrator or find it in Keystone under **Settings → API Access**. It authenticates your webhook requests.
+
+<Warning>
+  Treat your Keystone API key like a password. Do not share it publicly or commit it to version control.
+</Warning>
+
+---
+
+## Build the Zap
+
+### Step 1 — Trigger: New Invoice in QuickBooks Online
+
+<Steps>
+  <Step title="Create a new Zap">
+    In Zapier, click **Create Zap**. For the trigger, choose **QuickBooks Online** as the app and **New Invoice** as the event.
+  </Step>
+  <Step title="Connect your QuickBooks account">
+    Select or connect the QuickBooks Online account that generates your invoices.
+  </Step>
+  <Step title="Test the trigger">
+    Click **Test trigger**. Zapier will pull in a recent sample invoice. Select one that has a customer email address — you'll need it in the next step.
+  </Step>
+</Steps>
+
+Make note of these fields from your sample invoice — you'll map them in later steps:
+
+| Field | Description |
+|---|---|
+| `Customer Display Name` | The customer's company or contact name |
+| `BillEmail Email` | The customer's billing email address |
+| `DocNumber` | Invoice number |
+| `TotalAmt` | Total invoice amount |
+| `TxnDate` | Invoice date |
+| `DueDate` | Payment due date |
+
+---
+
+### Step 2 — Action: Webhooks by Zapier (POST)
+
+This step calls Keystone's rep-lookup endpoint and returns the assigned sales rep's contact details.
+
+<Steps>
+  <Step title="Add a Webhooks action">
+    Click **+** to add an action. Choose **Webhooks by Zapier** as the app and **POST** as the event.
+  </Step>
+  <Step title="Set the URL">
+    Paste your Keystone webhook URL. The format is:
+
+    ```
+    https://YOUR_KEYSTONE_API_URL/functions/v1/get-partner-for-customer
+    ```
+
+    <Note>
+      Contact your Keystone administrator to get your organization's specific webhook URL. They can provide the full URL to use here.
+    </Note>
+  </Step>
+  <Step title="Set Payload Type to JSON">
+    In the **Payload Type** dropdown, select **JSON**.
+  </Step>
+  <Step title="Configure the request body">
+    Add the following three fields to the request body using **+ Add request body**:
+
+    | Key | Value |
+    |---|---|
+    | `action` | `lookup` (type this literally) |
+    | `customer_email` | Map from Step 1 — select **BillEmail Email** or **Customer Email** |
+    | `customer_name` | Map from Step 1 — select **Customer Display Name** |
+
+    Your JSON body will look like this:
+
+    ```json
+    {
+      "action": "lookup",
+      "customer_email": "orders@abccompany.com",
+      "customer_name": "ABC Company"
+    }
+    ```
+  </Step>
+  <Step title="Add the authentication headers">
+    Click **+ Add Header** for each of the following. Replace `YOUR_KEYSTONE_API_KEY` with the key you obtained from your Keystone administrator or from **Settings → API Access**:
+
+    | Key | Value |
+    |---|---|
+    | `Content-Type` | `application/json` |
+    | `apikey` | `YOUR_KEYSTONE_API_KEY` |
+    | `Authorization` | `Bearer YOUR_KEYSTONE_API_KEY` |
+
+    <Note>
+      Both `apikey` and `Authorization` use the same API key. The `Authorization` value must include the `Bearer ` prefix (note the space after "Bearer").
+    </Note>
+  </Step>
+  <Step title="Leave remaining fields at defaults">
+    Set **Wrap Request in Array** to **No** and **Unflatten** to **No**. Leave **Basic Auth** and **File** empty.
+  </Step>
+  <Step title="Test the action">
+    Click **Test & Continue**. A successful response looks like this:
+
+    ```json
+    {
+      "success": true,
+      "data": {
+        "customer_internal_id": 12345,
+        "customer_name": "ABC Company",
+        "customer_email": "orders@abccompany.com",
+        "partner_internal_id": 789,
+        "partner_name": "John Smith",
+        "partner_email": "john@yourcompany.com",
+        "partner_phone": "555-1234",
+        "partner_office_phone": "555-5678",
+        "partner_alt_email": "jsmith@yourcompany.com"
+      }
+    }
+    ```
+
+    If the test returns `"success": true` with partner data, move on to Step 3.
+  </Step>
+</Steps>
+
+---
+
+### Step 3 — Filter: Only Continue If a Rep Is Found (Recommended)
+
+Without this filter, the Zap will attempt to send an email even when a customer has no assigned rep, causing failures.
+
+<Steps>
+  <Step title="Add a Filter step">
+    Click **+** and choose **Filter by Zapier**.
+  </Step>
+  <Step title="Set the filter conditions">
+    Configure the filter to **only continue if all of the following are true**:
+
+    - **2. success** (Boolean) — equals — `true`
+    - **2. Data Partner Email** — exists (is not empty)
+  </Step>
+</Steps>
+
+<Tip>
+  If you want the Zap to still send a notification when no rep is assigned — for example, to route to a general accounting inbox — skip this filter step and use a fallback email address in Step 4.
+</Tip>
+
+---
+
+### Step 4 — Action: Send Email to the Rep
+
+<Steps>
+  <Step title="Add an email action">
+    Click **+** and choose your email app — **Email by Zapier**, **Gmail**, or **Outlook** all work well.
+  </Step>
+  <Step title="Set the To field">
+    Map the **To** field to **2. Data Partner Email** from the webhook response.
+  </Step>
+  <Step title="Write the subject line">
+    ```
+    New Invoice for {{2__data__customer_name}}
+    ```
+  </Step>
+  <Step title="Write the email body">
+    Map fields from both Step 1 (QuickBooks invoice data) and Step 2 (rep lookup data):
+
+    ```
+    Hi {{2__data__partner_name}},
+
+    A new invoice has been created for your customer {{2__data__customer_name}}.
+
+    INVOICE DETAILS:
+    • Invoice Number: {{1__DocNumber}}
+    • Customer: {{1__CustomerRef Name}}
+    • Amount: ${{1__TotalAmt}}
+    • Invoice Date: {{1__TxnDate}}
+    • Due Date: {{1__DueDate}}
+
+    View Invoice PDF: {{1__InvoiceLink}}
+
+    If you have any questions about this invoice, please contact our accounting team.
+
+    Best regards,
+    Accounting Team
+    ```
+  </Step>
+  <Step title="Turn on the Zap">
+    Publish and enable your Zap. Create a test invoice in QuickBooks to confirm the rep receives the notification with the correct details.
+  </Step>
+</Steps>
+
+---
+
+## Webhook Reference
+
+### Request
+
+**Endpoint:** `POST https://YOUR_KEYSTONE_API_URL/functions/v1/get-partner-for-customer`
+
+Contact your Keystone administrator for your organization's specific webhook URL.
+
+**Headers:**
+
+```
+Content-Type: application/json
+apikey: YOUR_KEYSTONE_API_KEY
+Authorization: Bearer YOUR_KEYSTONE_API_KEY
+```
+
+**Body:**
+
+```json
+{
+  "action": "lookup",
+  "customer_email": "orders@abccompany.com",
+  "customer_name": "ABC Company"
+}
+```
+
+### Response
+
+```json
+{
+  "success": true,
+  "data": {
+    "customer_internal_id": 12345,
+    "customer_name": "ABC Company",
+    "customer_email": "orders@abccompany.com",
+    "partner_internal_id": 789,
+    "partner_name": "John Smith",
+    "partner_email": "john@yourcompany.com",
+    "partner_phone": "555-1234",
+    "partner_office_phone": "555-5678",
+    "partner_alt_email": "jsmith@yourcompany.com"
+  }
+}
+```
+
+---
+
+## QuickBooks Field Reference
+
+Use these field names when building your email template in Zapier's field picker:
+
+| Zapier Field Name | Description | Example |
+|---|---|---|
+| `DocNumber` | Invoice number | `1001` |
+| `TotalAmt` | Total invoice amount | `1250.00` |
+| `TxnDate` | Invoice date | `2025-10-30` |
+| `DueDate` | Payment due date | `2025-11-29` |
+| `CustomerRef Name` | Customer name | `ABC Company` |
+| `BillEmail EmailAddress` | Customer billing email | `billing@abc.com` |
+| `InvoiceLink` | Link to view invoice in QuickBooks | `https://...` |
+| `Balance` | Amount currently due | `1250.00` |
+
+<Note>
+  Field names may vary slightly depending on your QuickBooks plan and configuration. Use Zapier's field picker dropdown to see the exact names available from your trigger.
+</Note>
+
+---
+
+## Troubleshooting
+
+<Accordion title="I can't find a Customer Email field in the QuickBooks trigger">
+  QuickBooks surfaces this field under several different names depending on your setup. In Zapier's field picker, look for any of these:
+
+  - `BillEmail Email`
+  - `BillEmail EmailAddress`
+  - `Customer: Email`
+  - `Primary Email`
+  - `PrimaryEmailAddr`
+
+  If none of these appear, you can omit `customer_email` from the webhook body and use `customer_name` only — the lookup will fall back to a name-based match.
+</Accordion>
+
+<Accordion title="The webhook test returns 'Customer not found'">
+  This means the customer email or name from QuickBooks doesn't match a record in Keystone. Common causes:
+
+  - The email address in QuickBooks differs from what was entered in Keystone (for example, `billing@abc.com` vs. `orders@abc.com`).
+  - The customer hasn't been synced from NetSuite into Keystone yet.
+  - There's a capitalization or spacing difference in the company name.
+
+  Try switching to a name-based lookup by removing `customer_email` from the body. If the problem persists, contact your Keystone administrator to confirm the customer record exists.
+</Accordion>
+
+<Accordion title="The webhook returns success but partner_email is null">
+  The customer was found, but no sales rep has been assigned to them in Keystone. You have two options:
+
+  - **Add the Filter step** (Step 3 above) so the Zap skips these invoices silently.
+  - **Add a fallback email** — use Zapier's Formatter or Paths app to check whether `partner_email` is empty and send to a default address like `accounting@yourcompany.com` when it is.
+
+  To resolve this permanently, ask your Keystone administrator to assign a rep to the customer.
+</Accordion>
+
+<Accordion title="The Zap runs but the rep receives no email">
+  Check that the Filter step (Step 3) isn't blocking the Zap. Open your Zap's history in Zapier, find a recent run, and look at whether Step 3 shows **Filtered** or **Continued**. If it's filtering unexpectedly, verify that the webhook response contains both `"success": true` and a non-empty `partner_email`.
+</Accordion>

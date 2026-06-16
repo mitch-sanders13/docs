@@ -1,0 +1,109 @@
+---
+title: "Review and Approve Draft Orders in Keystone"
+sidebarTitle: "Draft Orders"
+description: "Review incoming draft orders from buyers and reps, edit details before approval, and convert them to Shopify sales orders with one click."
+---
+
+Draft orders are the entry point for every order that requires your review before it moves into fulfillment. Whether a buyer submitted an order through a catalog link or a sales rep built it manually, Keystone holds that order as a draft until a brand admin or authorized rep approves it. Approving a draft creates the corresponding order in Shopify and triggers a confirmation email to the buyer. Declining sends a notification with your reason.
+
+Navigate to **Orders → Draft Orders** in the sidebar to see all unconverted drafts waiting for your action.
+
+## What a Draft Order Contains
+
+Each draft order captures everything needed to evaluate and process the request:
+
+- **Account** — the buyer company the order is placed for
+- **PO Number** — the buyer's purchase order reference
+- **Ship Window** — the requested ship start and end dates
+- **Line Items** — products, SKUs, quantities, and unit pricing
+- **Order Total** — the estimated value of the draft
+- **Sales Rep** — the rep who submitted or manages the order (visible to brand admins)
+- **Status** — active (awaiting review) or declined
+
+## Finding and Filtering Draft Orders
+
+The Draft Orders list shows all unconverted drafts for your brand. Use the toolbar at the top of the list to narrow the results:
+
+- **Search** — type an account name, PO number, or rep name to filter instantly
+- **Sales Rep filter** *(brand admins only)* — limit the list to drafts from a specific rep
+- **Sort** — order by newest, oldest, highest amount, or lowest amount
+- **Refresh** — fetch the latest drafts from the server
+
+To select multiple drafts for bulk actions, check the checkbox at the start of each row. Use the header checkbox to select all visible drafts at once.
+
+## Reviewing a Draft Order
+
+Click **Load** on any draft to open it in the order editor, where you can review all line items, pricing, ship window dates, and buyer details in full. You can make edits to the draft at this stage — adjusting quantities, removing lines, or updating the PO number — before committing to an approval or decline.
+
+<Note>
+  Declined drafts appear highlighted in red in the list. You can still view the decline reason or duplicate the draft to start a new order from the same line items.
+</Note>
+
+## Approving a Draft Order
+
+<Steps>
+  <Step title="Open the draft">
+    Click **Load** on the draft order row to open it in the catalog order editor.
+  </Step>
+  <Step title="Review and edit (optional)">
+    Verify line items, quantities, pricing, PO number, and ship window dates. Make any necessary changes before proceeding.
+  </Step>
+  <Step title="Approve the order">
+    Click **Approve** in the order editor. Keystone converts the draft to a Shopify sales order and sends an order confirmation email to the buyer automatically.
+  </Step>
+</Steps>
+
+<Tip>
+  After approval, the draft disappears from the Draft Orders list and the corresponding record moves to **Sales Orders**. You can find it there immediately.
+</Tip>
+
+## Declining a Draft Order
+
+If you need to reject an order, open the draft and select **Decline**. Enter a reason — the buyer receives a decline notification email that includes your explanation. Declined drafts remain visible in the Draft Orders list with a **Declined** badge so you have a record of the decision.
+
+If the buyer or rep wants to resubmit after a decline, use the **Duplicate** button on the declined draft. This creates a new active draft from the same line items, which you or the rep can edit before re-sending for approval.
+
+## Sending an Approval Email to the Buyer
+
+Before you formally approve a draft, you can send the buyer an approval request email so they can review and confirm their order:
+
+1. Click **Send** on the draft order row (or select multiple drafts and click **Send Approval Emails** in the bulk action bar).
+2. The buyer receives a secure, tokenized link valid for 7 days.
+3. The buyer can review, edit, and approve their order through the link — no Keystone login required.
+
+<Warning>
+  Declined draft orders are excluded from bulk email sends. If you select a mix of active and declined drafts, Keystone skips the declined ones and notifies you of how many were excluded.
+</Warning>
+
+## Bulk Actions
+
+When you select two or more draft orders, the bulk action bar appears above the list with the following options:
+
+<CardGroup cols={2}>
+  <Card title="Export to Excel" icon="table">
+    Download selected drafts as a spreadsheet. Use **Excel w/ Images** to embed product photos in the file.
+  </Card>
+  <Card title="Export to PDF" icon="file-pdf">
+    Generate a branded PDF of the selected draft orders for sharing or filing.
+  </Card>
+  <Card title="Send Approval Emails" icon="envelope">
+    Send buyer-facing approval emails to all selected non-declined drafts at once.
+  </Card>
+  <Card title="Combine Orders" icon="code-merge">
+    Merge two or more drafts from the same account into a single draft. Available when two or more drafts are selected.
+  </Card>
+</CardGroup>
+
+To delete one or more drafts permanently, select them and click **Delete Selected**, or click **Delete** on an individual row. Deletion is irreversible — confirm before proceeding.
+
+## Exporting Individual Drafts
+
+Each row in the Draft Orders list has per-draft export buttons in the **Actions** column:
+
+| Icon | Action |
+|---|---|
+| Green spreadsheet | Export to Excel |
+| Orange spreadsheet | Export to Excel with embedded product images |
+| Blue document | Export to PDF |
+
+These exports use your brand's PDF branding settings, so logos and colors are applied automatically.

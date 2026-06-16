@@ -1,0 +1,85 @@
+---
+title: "View and Manage Wholesale Customer Accounts in Keystone"
+sidebarTitle: "Accounts"
+description: "View and manage all your wholesale buyer accounts, search and filter your customer list, and access full account detail records from one central place."
+---
+
+The Accounts page is your central hub for managing every wholesale buyer your brand works with. Each row in the accounts list represents a company — not an individual contact — and gives you an at-a-glance snapshot of account health, assigned rep, and recent activity. From here you can drill into any account to view its full history, outstanding invoices, open shipments, inventory levels, and more.
+
+## Accessing Your Accounts
+
+Navigate to **Accounts** in the left sidebar, or go directly to [app.keystoneb2b.io/accounts](https://app.keystoneb2b.io/accounts).
+
+<Note>
+  **Role-based visibility applies here.** Brand admins see every account in the system. Sales reps see only the accounts assigned to them. Buyer users are redirected automatically to their own account detail page and cannot browse the full list.
+</Note>
+
+## What the Accounts List Shows
+
+The accounts table surfaces key data points for each customer so you can prioritize outreach and spot problems quickly.
+
+<CardGroup cols={2}>
+  <Card title="Company Name & Status" icon="building">
+    The buyer's company name with a status badge — **Growing**, **Shrinking**, or **Inactive** — calculated from recent order trends.
+  </Card>
+  <Card title="Assigned Sales Rep" icon="user-tie">
+    The rep responsible for this account. Brand admins can filter the list by rep to review a specific territory.
+  </Card>
+  <Card title="Segment / Tier" icon="layer-group">
+    The account's segment or tier classification, useful for grouping buyers by volume or category focus.
+  </Card>
+  <Card title="Order Activity" icon="chart-line">
+    Recent order cadence data, including an **Order Needed?** flag that surfaces accounts due for a reorder based on their historical buying patterns.
+  </Card>
+</CardGroup>
+
+## Searching and Filtering
+
+Use the filter bar at the top of the accounts table to narrow down your list.
+
+- **Search** — Type a company name to filter results in real time.
+- **Status** — Filter by account status: All, Inactive, Shrinking, or Growing.
+- **Sales Rep** — *(Brand admins only)* Filter accounts by a specific rep to review their territory. This filter is hidden for rep users since their list is already scoped to their assignments.
+- **Order Needed?** — Check this box to surface only accounts that are overdue for a new order based on historical cadence.
+
+<Tip>
+  Use the **Export** button (top right of the page) to download the current filtered account list as a CSV. The export reflects whatever search and filter criteria you have active, so scope it down first to get exactly what you need.
+</Tip>
+
+## Opening an Account Detail Page
+
+Click any row in the accounts table to open that customer's full detail page at `/accounts/:id`. The detail page is organized into a header, an overview panel, and a set of tabs covering every dimension of the account relationship.
+
+### Account Header and Overview
+
+The top of the account detail page shows the company name, primary contact, assigned rep, and key health metrics. Two side-by-side panels give you:
+
+- **Account Overview** — Contact information, address, segment, and company details.
+- **Account Health** — Sales performance indicators, order frequency, and revenue trends.
+
+### Account Detail Tabs
+
+<CardGroup cols={2}>
+  <Card title="Orders" icon="box">
+    The 10 most recent orders placed by this account, with order dates, totals, and fulfillment status.
+  </Card>
+  <Card title="Invoices" icon="file-invoice-dollar">
+    Invoice history for the account. Filter invoices by status (open, paid, overdue) to quickly identify outstanding balances.
+  </Card>
+  <Card title="Shipments" icon="truck">
+    The 10 most recent shipments sent to this account, including tracking status and line-item detail.
+  </Card>
+  <Card title="Enter Inventory" icon="circle-plus">
+    Log current in-store inventory for this account by entering quantities manually or submitting photos on mobile. See [Inventory Tracking](/features/inventory-tracking) for a full walkthrough.
+  </Card>
+  <Card title="Current Inventory" icon="boxes-stacked">
+    View the aggregated snapshot of what this account currently has on hand, including per-SKU confidence levels and a CSV export. See [Inventory Tracking](/features/inventory-tracking).
+  </Card>
+  <Card title="Contacts" icon="address-book">
+    All individual contacts associated with this account — names, roles, email addresses, and phone numbers.
+  </Card>
+</CardGroup>
+
+## Refreshing Account Data
+
+If you've just synced new orders or updated records in your ERP, click the **Refresh** button (top right of the Accounts page) to reload the list without a full page refresh. The summary cards at the top of the page update automatically when you refresh or change your filters.

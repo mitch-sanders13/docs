@@ -1,0 +1,109 @@
+---
+title: "Sales Performance Reports: YTD, Trends, and Forecasts"
+sidebarTitle: "Sales Reports"
+description: "Analyze invoiced revenue and forward orders with Keystone's sales reports — YTD summaries, customer sales matrix, year-over-year comparisons, and forecasts."
+---
+
+Keystone's sales performance reports give you a real-time picture of where revenue stands, how it compares to prior periods, and what's still in the pipeline as open orders. Whether you need a high-level YTD number or a customer-by-customer breakdown of invoiced plus on-order sales, these reports surface the data without requiring you to export anything first.
+
+## Customer Sales Summary
+
+The **Customer Sales Summary** is the most comprehensive sales report in Keystone. It combines historical invoiced sales with forward-looking sales on order, organized by customer and month in a scrollable matrix.
+
+Navigate to **Reports → Customer Sales Summary** to open it.
+
+### Reading the color-coded columns
+
+Each column in the matrix represents one month, and the background color tells you what kind of data it contains:
+
+| Color | What it means |
+|---|---|
+| White | Historical invoiced sales — fully billed and closed |
+| Blue | Current month YTD invoiced amount, or a future month's sales on order |
+| Green | Current month's forward sales — orders not yet invoiced |
+
+The current month is intentionally split into two columns: one for what has already been invoiced this month (**YTD**) and one for what is still on order (**Forward**). This gives you both an accurate picture of recognized revenue and visibility into what's still in the fulfillment queue.
+
+<Tip>
+  Use the green "Forward" column alongside the blue "On Order" columns for future months to identify which customers have strong pipeline commitments heading into the next quarter.
+</Tip>
+
+### Filtering by sales rep
+
+Brand admins see every customer across all reps by default. Use the **Sales Rep** dropdown at the top of the report to filter the matrix down to a single rep's book of business. Sales reps automatically see only their own customers and cannot switch to another rep's view.
+
+You can also filter to show only customers with sales in the last 12 months, or toggle on **Top N per Rep** to cap the matrix to the highest-volume accounts per rep — useful when you're presenting to leadership and want to reduce noise.
+
+### Exporting the Customer Sales Summary
+
+<Steps>
+  <Step title="Open the report">
+    Navigate to **Reports → Customer Sales Summary**.
+  </Step>
+  <Step title="Apply any filters">
+    Select a sales rep, adjust the lookback window, or toggle Top N per Rep if needed.
+  </Step>
+  <Step title="Choose your export format">
+    Click **Raw Data** to download a flat CSV with every row from the report — includes invoiced amounts, sales on order amounts, data type labels, and rep names. Click **Matrix** to download a pivot-style CSV that mirrors the on-screen layout, with column headers labeled by month and data type (for example, "Jan '25 (Invoiced)" or "Mar '25 (On Order)").
+  </Step>
+</Steps>
+
+<Note>
+  Shipping line items are excluded from all amounts in this report — both invoiced and on-order figures reflect product sales only.
+</Note>
+
+---
+
+## Other key sales reports
+
+### Sales Breakdown YTD
+
+Navigate to **Reports → Sales Breakdown YTD** for a year-to-date revenue summary you can slice by rep, customer segment, or product type. Use this report for internal business reviews or to share a snapshot of overall brand performance.
+
+### Year-over-Year Sales Comparison
+
+The **Year-over-Year Sales** report plots monthly revenue for the current year against the same months in the prior year. Open it at **Reports → Year-over-Year Sales Comparison** to quickly identify which months are running ahead or behind last year's pace.
+
+<Tip>
+  Export the Year-over-Year report to present trend data in board decks or brand reviews without rebuilding the chart manually each time.
+</Tip>
+
+### Top Performing Accounts
+
+**Reports → Top Performing Accounts** ranks your accounts by total invoiced revenue over a date range you specify. Use it to identify your most valuable relationships, spot accounts that are trending down, and prioritize outreach.
+
+### Average Order Amount
+
+**Reports → Avg Order Amount** shows the average invoice value per customer. Pair this with **Top Performing Accounts** to distinguish high-frequency buyers from high-value ones — two different customer profiles that often need different service approaches.
+
+### Average Reorder Rate
+
+**Reports → Average Reorder Rate** calculates the average number of days between orders for each account, rep, or the entire brand. A rising reorder rate can signal that accounts are spacing out purchases — a useful early warning before revenue starts to slip.
+
+### Reorder Rate
+
+Use **Reports → Reorder Rate** to see which customers are buying repeatedly and which may be lapsing. This is one of the fastest ways to build a re-engagement list without manual data wrangling.
+
+### Forecasts
+
+**Reports → Forecasts** aggregates forward-looking orders to project upcoming revenue. Use this alongside the Customer Sales Summary's on-order columns to validate your pipeline and spot any gaps in future bookings.
+
+---
+
+## Choosing the right report
+
+<Accordion title="I want to see all my customers' sales in one place, including open orders">
+  Open the **Customer Sales Summary**. It's the only report that combines historical invoiced data and forward-looking on-order sales in a single matrix view.
+</Accordion>
+
+<Accordion title="I want to compare this year's sales to last year">
+  Open the **Year-over-Year Sales Comparison** report. It plots both years side by side by month.
+</Accordion>
+
+<Accordion title="I want to know which accounts are buying the most">
+  Open **Top Performing Accounts** and set your date range. You'll get a ranked list by total revenue.
+</Accordion>
+
+<Accordion title="I want to know which accounts might be at risk of lapsing">
+  Check the **Average Reorder Rate** report. Accounts with a rising interval between orders are worth a follow-up call.
+</Accordion>

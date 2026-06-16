@@ -1,0 +1,122 @@
+---
+title: "Keystone Account Setup: Brand Profile and Settings"
+sidebarTitle: "Account Setup"
+description: "Accept your invitation, log in to your Keystone admin portal for the first time, and configure your brand profile and key settings."
+---
+
+After your Shopify store is connected and the onboarding wizard is complete, you'll receive an invitation email to your Keystone admin portal. This guide walks you through accepting that invitation, logging in for the first time, and setting up the key brand settings that control how Keystone works for your team and your buyers.
+
+## Step 1 — Accept Your Invitation Email
+
+Check the inbox for the admin email you entered during the onboarding wizard. Look for an email with the subject:
+
+> **"You've been invited to join Keystone"**
+
+The email comes from `support@keystoneb2b.io`. If you don't see it within a few minutes, check your spam or junk folder.
+
+Click the **Accept Invitation** button (or the link) inside the email. You'll be taken to a page where you can set your password.
+
+<Note>
+  The invitation link is valid for **24 hours**. If it has expired, contact your Keystone account manager and they can send a fresh invitation.
+</Note>
+
+Choose a strong password and save it. You'll be redirected automatically to your Keystone admin portal at [app.keystoneb2b.io](https://app.keystoneb2b.io) and logged in. Bookmark this URL — it's where you'll always return to manage your wholesale business.
+
+---
+
+## Step 2 — Log In to Your Admin Portal
+
+Your login page is always at:
+
+```
+https://app.keystoneb2b.io
+```
+
+Enter the email address you used during onboarding and the password you just set. You'll land on your **Dashboard**, which gives you an at-a-glance view of recent orders, active accounts, and upcoming activity.
+
+<Tip>
+  If you ever forget your password, click **Forgot password?** on the login page and Keystone will send a reset link to your email.
+</Tip>
+
+---
+
+## Step 3 — Configure Your Brand Settings
+
+Navigate to **Settings** in the left sidebar. This is where you control everything about how your Keystone account behaves. Settings are organized into several sections:
+
+<Accordion title="Brand Profile">
+  Your brand profile controls how your brand appears to buyers and reps across the platform — in emails, catalog links, the buyer portal, and order documents.
+
+  Fill in:
+  - **Brand Name** — your display name (pre-filled from the onboarding wizard)
+  - **Logo** — upload your brand logo (displayed in the buyer portal and on emails)
+  - **Primary Contact Email** — the email buyers can reply to for support
+  - **Website URL** — linked in buyer-facing communications
+
+  Your **brand slug** was set during onboarding and appears in your catalog URLs. For example, if your slug is `acme-outdoors`, your catalog links will follow the pattern:
+
+  ```
+  https://app.keystoneb2b.io/catalog/acme-outdoors/...
+  ```
+
+  Contact support if you need to update your brand slug — it affects all existing shared catalog links.
+</Accordion>
+
+<Accordion title="Price Levels">
+  Price levels let you assign different wholesale pricing tiers to different buyers. For example, you might have a **Keystone** tier (50% off MSRP), a **VIP** tier, and a **Distributor** tier — each with its own discount or multiplier.
+
+  In **Settings → Price Levels**, you can:
+  - Create named price levels with a discount percentage or price multiplier
+  - Set a default price level for new accounts
+  - Assign price levels to individual buyer accounts
+
+  Once a buyer is assigned a price level, they'll see their tier pricing whenever they browse your catalog or receive a draft order.
+
+  <Tip>
+    You can create as many price levels as you need. Common examples include Keystone (50% of MSRP), Wholesale, VIP, Distributor, and MAP.
+  </Tip>
+</Accordion>
+
+<Accordion title="Email Settings">
+  Keystone sends transactional emails to your buyers and reps on your behalf — things like draft order notifications, catalog invitations, and campaign emails. In **Settings → Email**, you can customize:
+
+  - **Sender name** — the "from" name buyers and reps see (e.g., `Acme Outdoors`)
+  - **Reply-to address** — where replies go when buyers respond to Keystone emails
+  - **Email footer** — optional custom text appended to outgoing emails
+
+  Emails are sent from Keystone's platform infrastructure by default. If your brand requires sending from a custom domain (for example, `wholesale@acmeoutdoors.com`), contact your Keystone account manager to set that up.
+</Accordion>
+
+<Accordion title="QuickBooks Integration">
+  If your team uses QuickBooks for accounting, Keystone can sync wholesale orders directly to QuickBooks and generate invoice PDFs.
+
+  In **Settings → QuickBooks**, you can:
+  - Connect your QuickBooks Online account via OAuth
+  - Enable automatic invoice sync for completed orders
+  - Configure invoice PDF generation settings
+
+  Once connected, Keystone pushes finalized orders to QuickBooks as invoices, saving your team the manual data entry.
+</Accordion>
+
+---
+
+## Step 4 — Verify Your Shopify Connection
+
+From your Dashboard or **Settings → Store**, confirm that your Shopify store shows as **Connected**. You should see your store name and domain listed.
+
+If your store shows a connection error or is missing, go back to the [Shopify Setup guide](/onboarding/shopify-setup) and verify that the app is still installed in your Shopify admin under **Settings → Apps and sales channels**.
+
+---
+
+## What's Next
+
+With your account configured, you're ready to invite your team and start building out your wholesale catalog.
+
+<CardGroup cols={2}>
+  <Card title="Invite Sales Reps and Buyers" icon="user-plus" href="/onboarding/inviting-users">
+    Add your reps and buyers so they can start using the platform right away.
+  </Card>
+  <Card title="User Roles" icon="shield-halved" href="/user-roles">
+    Understand the difference between Brand Admins, Sales Reps, and Buyers before you start inviting people.
+  </Card>
+</CardGroup>

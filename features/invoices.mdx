@@ -1,0 +1,126 @@
+---
+title: "View and Manage Invoices Synced from Your ERP"
+sidebarTitle: "Invoices"
+description: "Browse invoices synced from NetSuite or QuickBooks, filter by payment status and date, access PDF copies, and send invoices to partners by email."
+---
+
+Invoices in Keystone are synced automatically from your connected ERP — either NetSuite or QuickBooks Online. Every time your ERP generates or updates an invoice, Keystone pulls the latest data so your team always has an up-to-date view of what's been billed, what's been paid, and what's overdue. You don't create or edit invoices in Keystone; they are read-only records that mirror your ERP.
+
+Navigate to **Orders → Invoices** in the sidebar to access your full invoice history.
+
+## Where Invoices Come From
+
+Keystone syncs invoices from two ERP sources:
+
+<CardGroup cols={2}>
+  <Card title="NetSuite" icon="building">
+    Invoices are pushed from NetSuite into Keystone via the integration sync. The **Created From** column on each invoice shows the originating NetSuite transaction reference.
+  </Card>
+  <Card title="QuickBooks Online" icon="receipt">
+    Connect your QuickBooks account to view and download invoice PDFs directly inside Keystone. Without a QuickBooks connection, invoice amounts and statuses sync but PDF access is unavailable.
+  </Card>
+</CardGroup>
+
+## Invoice Statuses
+
+Each invoice carries one of three payment statuses:
+
+| Status | What it means |
+|---|---|
+| **Open** | Invoice has been issued but payment has not been received yet |
+| **Paid** | Payment has been recorded in the ERP and applied to the invoice |
+| **Overdue** | The invoice due date has passed without a recorded payment |
+
+<Warning>
+  Invoice statuses in Keystone reflect your ERP's records at the time of the last sync. If a payment was just recorded in your ERP, the status in Keystone may not update immediately. Refresh the page or wait for the next sync cycle if a status appears stale.
+</Warning>
+
+## Finding an Invoice
+
+Use the filter bar at the top of the Invoices list to locate specific invoices:
+
+- **Search** — enter an invoice number, account name, PO number, or order ID
+- **Status filter** — show only open, paid, or overdue invoices
+- **Sales Rep filter** *(brand admins only)* — limit results to invoices associated with a specific rep
+- **Date range** — filter by issue date using start and end date pickers
+- **Sort options** — order by newest, oldest, highest amount, or lowest amount
+
+Click **View** on any row, or click the invoice number, to open the full invoice detail page.
+
+## Invoice Detail View
+
+The invoice detail page shows the complete invoice record, including:
+
+- **Invoice number** and issue date
+- **Due date** and current payment status
+- **Account** and buyer contact information
+- **Line items** — products, quantities, and unit pricing
+- **Subtotal, tax, and total**
+- **Associated sales order or PO number**
+- **PDF access** (requires a connected QuickBooks account)
+
+The detail page also shows an **Order-to-Cash Stepper** — a visual progress indicator that shows where this invoice sits in the overall order lifecycle, from the original sales order through fulfillment and payment.
+
+## Connecting QuickBooks to Access Invoice PDFs
+
+To view and download invoice PDFs inside Keystone, connect your QuickBooks Online account:
+
+<Steps>
+  <Step title="Open an invoice detail page">
+    Go to **Orders → Invoices** and click any invoice to open its detail view.
+  </Step>
+  <Step title="Click Connect QuickBooks">
+    If your account isn't connected yet, you'll see a **Connect QuickBooks** button in place of the PDF viewer. Click it to start the OAuth authorization flow.
+  </Step>
+  <Step title="Authorize access">
+    You'll be redirected to QuickBooks Online. Sign in and grant Keystone permission to access your invoice data. QuickBooks redirects you back to Keystone automatically.
+  </Step>
+  <Step title="View or download the PDF">
+    Once connected, click **View PDF** to open the invoice PDF in a new browser tab, or click **Download** to save a copy to your device. The filename includes the invoice ID for easy identification.
+  </Step>
+</Steps>
+
+<Tip>
+  You can also connect QuickBooks from **Settings → QuickBooks** without needing to start from an invoice. Visit that page to check your connection status, reconnect if your token has expired, or disconnect your account.
+</Tip>
+
+<Note>
+  QuickBooks access tokens expire after approximately 100 days. If PDF access stops working, go to **Settings → QuickBooks** and reconnect your account to restore it.
+</Note>
+
+### QuickBooks Connection Troubleshooting
+
+| Issue | Solution |
+|---|---|
+| **Connect QuickBooks button doesn't respond** | Disable any popup blockers in your browser and try again |
+| **PDF fails to load after connecting** | Disconnect and reconnect your account from Settings → QuickBooks |
+| **PDF is missing for a specific invoice** | Verify the invoice exists in QuickBooks and matches the invoice number shown in Keystone |
+| **Connection lost unexpectedly** | Token may have expired — reconnect from Settings → QuickBooks |
+
+## Sending an Invoice to a Partner
+
+From the invoice detail page, you can send the invoice PDF to a partner or rep via email. Click **Send Invoice** and enter the recipient's email address. Keystone attaches the PDF and sends it on your behalf using your brand's configured email sender.
+
+## Exporting Invoices
+
+To export your filtered invoice list to CSV, click **Export** at the top-right of the Invoices page. The export includes all records matching your current filters — not just the current page. The downloaded CSV includes the following columns:
+
+| Column | Description |
+|---|---|
+| Invoice # | The invoice document number |
+| Account | Buyer company name |
+| Created From | Source reference (e.g., NetSuite transaction) |
+| PO # | Purchase order number |
+| Order ID | Associated order reference |
+| Issue Date | Date the invoice was created |
+| Due Date | Payment due date |
+| Amount | Invoice total |
+| Status | Current payment status |
+| Rep *(brand admins only)* | Assigned sales rep |
+
+The file is named `invoices_export_YYYY-MM-DD.csv` using today's date.
+
+## Related Pages
+
+- [QuickBooks Integration](/integrations/quickbooks) — full setup guide for connecting QuickBooks Online to Keystone
+- [Returns](/features/returns) — process return requests and generate credit memos tied to invoices

@@ -1,0 +1,140 @@
+---
+title: "Process Return Requests and Issue Credit Memos"
+sidebarTitle: "Returns"
+description: "Submit and manage B2B return requests, move them through the approval workflow, purchase return shipping labels and generate credit memos."
+---
+
+Returns in Keystone give buyers and sales reps a structured way to request merchandise returns, and give brand admins a clear workflow for reviewing, approving, and processing those requests. Every return moves through a defined set of stages — from initial submission through approval, physical receipt, and credit issuance. Once a return is fully processed, Keystone generates a credit memo that can be applied against the buyer's account.
+
+Navigate to **Orders → Returns** in the sidebar to view all return requests.
+
+## Who Can Submit a Return
+
+<CardGroup cols={2}>
+  <Card title="Buyers" icon="user">
+    Account holders can submit return requests directly through the buyer portal. They provide the items being returned, a reason, and their ship-from address.
+  </Card>
+  <Card title="Sales Reps" icon="user-tie">
+    Reps can submit return requests on behalf of any of their assigned accounts. Reps can also choose a **rep collect** method, meaning they pick up the goods in person instead of arranging a shipment.
+  </Card>
+</CardGroup>
+
+Brand admins can submit return requests on behalf of any account in their tenant and have full visibility into all returns.
+
+## The Return Workflow
+
+<Steps>
+  <Step title="Return request submitted">
+    A buyer or rep submits a return request with the items, quantities, reason, and — if shipping back to the brand — a ship-from address. Keystone validates the request against your active return policy automatically.
+  </Step>
+  <Step title="Brand admin reviews">
+    The brand admin receives the request and reviews the line items, quantities, and stated reason. You can adjust line-level pricing before approving if needed.
+  </Step>
+  <Step title="Approve or reject">
+    Approve the return to move it forward, or reject it with a reason. The submitter is notified either way. If your return policy includes auto-approval rules, eligible requests may be approved immediately on submission.
+  </Step>
+  <Step title="Return shipping arranged">
+    For ship-to-brand returns, purchase a prepaid return shipping label directly from the return detail page. The label is shared with the buyer so they can ship the goods back.
+  </Step>
+  <Step title="Goods received">
+    When the returned merchandise arrives, mark the return as **Received** in Keystone. This records the receipt date and moves the return to the next stage.
+  </Step>
+  <Step title="Credit memo issued">
+    After the return is received and processed, Keystone generates a credit memo. The credit is applied to the buyer's account and appears in their transaction history.
+  </Step>
+</Steps>
+
+## Return Statuses
+
+| Status | What it means |
+|---|---|
+| **Submitted** | Request received and awaiting brand admin review |
+| **Approved** | Brand approved the return; waiting for goods to be shipped or collected |
+| **Rejected** | Return request denied by the brand admin |
+| **Received** | Brand has physically received the returned merchandise |
+| **Offset / Credit** | Credit memo issued and applied to the buyer's account |
+| **Cancelled** | Request was cancelled by the submitter or brand before processing |
+
+## Submitting a New Return Request
+
+Go to **Orders → Returns** and click **New return request** in the top-right corner. The return form guides you through the following steps:
+
+### 1. Select the Customer *(reps and brand admins only)*
+Buyers are automatically associated with their own account. Reps and brand admins must select the customer from the account picker before proceeding.
+
+### 2. Choose a Collection Method
+
+<Tabs>
+  <Tab title="Ship to Brand">
+    The buyer packages and ships the goods back. You'll need to provide a ship-from address (pre-filled from the account's address on file) and purchase a return label after approval.
+  </Tab>
+  <Tab title="Rep Collect">
+    The assigned sales rep picks up the goods in person. No ship-from address or return label is required — the label and address steps are skipped entirely.
+  </Tab>
+</Tabs>
+
+### 3. Identify the Items Being Returned
+
+Choose from three submission modes based on what your active return policy allows:
+
+| Mode | When to use |
+|---|---|
+| **Assorted SKUs** | Return specific products by SKU. Enter lines manually or upload a CSV with `sku,quantity[,unit_price]` columns. |
+| **Entire Invoice** | Return all items on a specific invoice. Select the invoice from a dropdown populated with the customer's invoice history. |
+| **By Product Type** | Return merchandise by category (e.g., tops, bottoms). The server resolves pricing based on the policy's pricing strategy — latest invoiced, weighted average, or catalog MSRP. |
+
+### 4. Add Reason and Notes *(optional)*
+Enter a reason for the return (e.g., "Damaged in transit") and any additional notes for the brand admin. The reason field is pre-filled with the active policy name if your brand has configured one.
+
+### 5. Submit
+Click **Submit return request**. If the request meets your policy's auto-approval criteria, it is approved immediately. Otherwise, it enters the **Submitted** status and waits for brand admin review.
+
+<Note>
+  Return requests are validated against your brand's active return policy on submission. If no active policy exists, buyers will see a notice asking them to contact the brand admin.
+</Note>
+
+## Reviewing and Acting on Returns *(Brand Admins)*
+
+Open any return from the Returns list by clicking **View**. From the detail page you can:
+
+- **Approve** — confirm the return and move it to the approved stage
+- **Reject** — deny the request and provide a reason to the submitter
+- **Adjust line pricing** — edit per-line unit costs before approving if the submitted values need correction
+- **Mark as Received** — record that the returned goods have arrived at your facility
+- **Cancel** — cancel a return that's no longer needed
+
+### Purchasing a Return Label
+
+For ship-to-brand returns, buy a prepaid return label directly from the return detail page:
+
+1. Open the return and confirm the ship-from address is complete and accurate.
+2. Click **Purchase Return Label** to open the label purchasing flow.
+3. Select a carrier and service level, then confirm.
+4. The label is generated and attached to the return record. Share it with the buyer so they can ship the goods.
+
+<Tip>
+  If the ship-from address is incomplete, you'll be prompted to fill it in before the label purchase can proceed. You can edit the address directly on the detail page.
+</Tip>
+
+## Filtering and Searching Returns
+
+Use the filter bar at the top of the Returns list to find specific requests:
+
+- **Search** — find by RMA number, customer name, or reason text
+- **Status filter** — limit to submitted, approved, rejected, received, or offset returns
+- **Collection method filter** — show only ship-to-brand or rep-collect returns
+- **Sales Rep filter** *(brand admins only)* — filter by the rep attached to the return
+- **Date range** — narrow by submission date
+- **Sort** — order by newest, oldest, highest amount, or lowest amount
+
+The list is paginated. Use the controls at the bottom to change pages or adjust records per page.
+
+## Exporting Returns
+
+Click **Export** in the top-right corner of the Returns list to download a CSV of all returns matching your current filters. The export respects all active filters and includes RMA number, status, customer, amount, submission date, reason, and rep.
+
+## Credit Memos
+
+After a return is received and processed, Keystone generates a **credit memo** linked to the return. Credit memos appear in the **Credit Memos** section and in the buyer's transaction history. They can be applied toward future invoices or refunded depending on your brand's policy.
+
+To view credit memos, go to **Orders → Credit Memos** in the sidebar.

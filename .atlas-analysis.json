@@ -1,0 +1,122 @@
+{
+  "projectType": "saas",
+  "projectName": "Keystone",
+  "projectDescription": "Keystone is a B2B wholesale management platform that connects brands, sales reps, and buyers — centralizing orders, invoices, catalogs, marketing campaigns, and analytics in one place.",
+  "theme": "almond",
+  "primaryColor": "#768ca4",
+  "lightColor": "#0c04cc",
+  "darkColor": "#fc5c63",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Getting Started",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "user-roles"
+            ]
+          },
+          {
+            "group": "Onboarding",
+            "pages": [
+              "onboarding/shopify-setup",
+              "onboarding/account-setup",
+              "onboarding/inviting-users"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/quickbooks",
+              "integrations/zapier",
+              "integrations/netsuite"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Features",
+        "groups": [
+          {
+            "group": "Orders & Invoices",
+            "pages": [
+              "features/orders-overview",
+              "features/draft-orders",
+              "features/sales-orders",
+              "features/invoices",
+              "features/returns"
+            ]
+          },
+          {
+            "group": "Catalogs & Ordering",
+            "pages": [
+              "features/catalogs",
+              "features/catalog-builder",
+              "features/ship-windows",
+              "features/suggested-orders"
+            ]
+          },
+          {
+            "group": "Customers & Reps",
+            "pages": [
+              "features/accounts",
+              "features/rep-assignments",
+              "features/inventory-tracking"
+            ]
+          },
+          {
+            "group": "Campaigns",
+            "pages": [
+              "features/campaigns-overview",
+              "features/campaign-builder",
+              "features/campaign-analytics"
+            ]
+          },
+          {
+            "group": "Reports & Analytics",
+            "pages": [
+              "features/reports-overview",
+              "features/sales-reports",
+              "features/commissions",
+              "features/ai-assistant"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Shopify B2B integration with real-time order and product sync via webhooks",
+    "Digital catalog builder with shareable order links and ship window management",
+    "Marketing campaign system with audience segmentation and email delivery analytics",
+    "AI assistant (\"Gus\") for natural-language queries on sales, customers, and invoices",
+    "Sales rep management with territory assignments and commission reporting",
+    "QuickBooks Online integration for invoice PDF access and sync",
+    "Multi-role access control: brand admins, sales reps, and buyer accounts",
+    "Inventory tracking with manual entry and photo-based capture",
+    "Comprehensive reports: YTD sales, forecasts, reorder rates, territory maps",
+    "Draft order approval workflow for B2B buyer ordering"
+  ],
+  "publicApiSurface": [
+    "POST /functions/v1/quickbooks-pdf (actions: auth, callback, pdf, disconnect)",
+    "POST /functions/v1/get-partner-for-customer (action: lookup)",
+    "POST /functions/v1/generate-campaign-audience",
+    "POST /functions/v1/send-campaign",
+    "POST /functions/v1/handle-unsubscribe",
+    "POST /functions/v1/submit-catalog-order-public",
+    "POST /functions/v1/validate-discount-code-public",
+    "POST /functions/v1/generate-catalog-order-link",
+    "POST /functions/v1/draft-order-approve",
+    "POST /functions/v1/draft-order-decline",
+    "POST /functions/v1/suggested-order-approve",
+    "POST /functions/v1/return-request-submit",
+    "POST /functions/v1/send-draft-order-approval",
+    "POST /functions/v1/manage-user-access",
+    "POST /functions/v1/send-onboarding-invitation",
+    "POST /functions/v1/ai-assistant",
+    "GET  /api/v1/inventory"
+  ]
+}

@@ -1,0 +1,129 @@
+---
+title: "Build and Publish a Digital Wholesale Catalog in Keystone"
+sidebarTitle: "Catalog Builder"
+description: "Select products from your Shopify catalog, configure pricing display, arrange sections, and publish a shareable ordering link for buyers."
+---
+
+The Catalog Builder is a drag-and-drop editor that lets you assemble a digital wholesale catalog from your live Shopify product data. Once published, buyers receive a personalized link where they can browse, select quantities, set ship windows, and submit an order—all without logging into Keystone.
+
+## Creating a new catalog
+
+Navigate to **Catalogs** in the sidebar and click **New → New catalog** (or **New linesheet** for a print-optimized layout). You'll land directly in the editor.
+
+<Steps>
+  <Step title="Name your catalog">
+    Type a catalog name in the toolbar at the top of the editor. This name appears on the buyer-facing order page and in your catalog list. Add an optional description to help you identify the catalog later.
+  </Step>
+  <Step title="Add blocks from the palette">
+    The left panel contains the **block palette**. Click any block type to add it to the canvas, or drag it to a specific position. The blocks you can add include:
+
+    - **Product** — a grid or hero layout of products from your catalog
+    - **Section Header** — a labeled divider to group products by category, season, or collection
+    - **Text** — rich-text content such as introductions or terms
+    - **Cover** — a full-width cover image for the first page
+    - **Brand Logo** — your brand mark positioned anywhere on the page
+    - **Image** — standalone images, optionally with shoppable hotspots
+    - **Table** — formatted data tables
+    - **Spacer / Divider** — layout utilities for spacing and visual separation
+    - **Page Break** — forces content onto the next page when printing
+  </Step>
+  <Step title="Add products to a product block">
+    Click a **Product** block on the canvas to select it, then use the right-side settings panel to add products. Click **Add Products** to open the bulk product selector, where you can search and filter your Shopify product catalog and select multiple SKUs at once.
+  </Step>
+  <Step title="Configure pricing display">
+    In the product block settings, choose which price to show buyers:
+
+    <CardGroup cols={2}>
+      <Card title="MSRP" icon="tag">
+        Shows the manufacturer's suggested retail price. Use this when buyers need to know the consumer-facing price to calculate their margin.
+      </Card>
+      <Card title="Wholesale" icon="percent">
+        Shows the buyer's negotiated wholesale price, pulled from their Keystone price level.
+      </Card>
+      <Card title="Keystone Pricing" icon="calculator">
+        Automatically calculates 50% of MSRP and displays that as the wholesale price. Useful for accounts without a custom price level.
+      </Card>
+      <Card title="Hide Pricing" icon="eye-slash">
+        Hides all pricing from the catalog. Buyers order without seeing unit costs—useful for linesheets where pricing is negotiated separately.
+      </Card>
+    </CardGroup>
+  </Step>
+  <Step title="Configure inventory visibility">
+    In the left panel under **Settings → Inventory visibility**, choose which products to surface based on their stock status. Options include:
+
+    - **In Stock** — products with available inventory
+    - **Prebook** — products with a future availability date tagged as prebook
+    - **Out of Stock** — products with zero inventory
+
+    Leave all options selected (or all cleared) to show everything regardless of inventory status.
+  </Step>
+  <Step title="Arrange and resize blocks">
+    Drag blocks to reorder them on the canvas. Resize blocks by dragging their edges. Use the **block settings panel** on the right to change a block's width (full, half, third, etc.) and assign it to a specific page.
+  </Step>
+  <Step title="Configure page settings">
+    In the left panel under **Page**, set:
+
+    - **Paper size** — Letter or A4, used for both the editor canvas and any printed/exported PDFs
+    - **Print margins** — top, right, bottom, and left margins in inches
+    - **Auto title header** — optionally show your brand logo and catalog name at the top of page 1 when printing
+    - **Contact on Last Page** — add a sales contact email to the final printed page
+  </Step>
+  <Step title="Save your catalog">
+    Click **Save** in the toolbar. The editor autosaves after one minute of inactivity for existing catalogs, and shows a quiet **Saved** indicator in the toolbar when autosave completes. New catalogs must be saved manually at least once before autosave activates.
+  </Step>
+  <Step title="Publish and share">
+    Click **Draft** in the toolbar to toggle the catalog to **Published**. Once published, two sharing options appear:
+
+    - **Copy Link** — copies the public browse-only URL to your clipboard
+    - **Send to Buyer** — opens a dialog to generate a buyer-specific ordering link tied to a customer account, then sends it via email
+
+    <Note>
+      The browse-only link lets anyone view the catalog but **cannot be used to place an order**. Buyers must use the personalized ordering link generated via **Send to Buyer** to submit an order.
+    </Note>
+  </Step>
+</Steps>
+
+## Editor toolbar
+
+| Control | Description |
+|---|---|
+| **← Back** | Return to the Catalogs list. You'll be warned if you have unsaved changes. |
+| **Catalog Name** | Editable inline in the toolbar. |
+| **Draft / Published** | Toggle the catalog's live status. |
+| **Copy Link** | Copies the shareable URL (visible only when published). |
+| **Undo / Redo** | Step through structural edits (block inserts, deletes, reorders, resizes). Keyboard shortcuts: ⌘Z / ⌘⇧Z. |
+| **Save** | Manually save all changes. An asterisk (*) on the button indicates unsaved changes. |
+| **Print Preview** | Opens a full-page print preview that matches what buyers see when they download a PDF. |
+| **Export Excel** | Available on linesheets—downloads an Excel order sheet with quantity fields. |
+| **⋮ More** | Duplicate catalog or view the published version. |
+
+## Canvas zoom and panels
+
+Use the **Fit width**, **zoom in (+)**, and **zoom out (−)** controls in the canvas toolbar to adjust the editor view. Collapse the left (blocks) panel or right (settings) panel using the panel toggle buttons to give yourself more canvas space.
+
+## Linesheet mode
+
+Switch a catalog to **Linesheet mode** in the left panel under **Settings**. Linesheet mode uses a print-optimized row layout where products are grouped by category and displayed with key attributes in a compact table format. You must clear all blocks from the canvas before switching modes.
+
+<Tip>
+  Use the **Linesheet for account** wizard (available from the Catalogs list) to auto-generate a linesheet tailored to a specific buyer's purchase history and open-to-buy.
+</Tip>
+
+## Undo and autosave
+
+Every structural change—adding, deleting, moving, or resizing a block—is recorded in the editor's undo history. Rapid typing in text fields is coalesced into a single undo step so you don't have to undo one character at a time. Autosave fires 60 seconds after your last edit and records a quiet **Saved** timestamp in the toolbar.
+
+<Warning>
+  Closing or refreshing the browser tab while the toolbar shows unsaved changes (the asterisk) may result in lost work. Always confirm the **Saved** state before navigating away.
+</Warning>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Catalogs" icon="book-open" href="/features/catalogs">
+    Manage, publish, and share all your catalogs from the Catalogs list.
+  </Card>
+  <Card title="Ship Windows" icon="truck" href="/features/ship-windows">
+    Learn how buyers choose delivery timing when ordering from a catalog.
+  </Card>
+</CardGroup>

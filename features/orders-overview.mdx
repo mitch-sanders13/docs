@@ -1,0 +1,73 @@
+---
+title: "Managing Orders in Keystone from Draft to Invoice"
+sidebarTitle: "Orders Overview"
+description: "Understand the full B2B order lifecycle in Keystone — from catalog submission through draft approval, fulfillment, and invoice sync."
+---
+
+Every order in Keystone moves through a defined lifecycle, giving you visibility and control at each stage — from the moment a buyer places a catalog order to the point where a synced invoice is ready to collect. Understanding how these stages connect helps you catch issues early, keep buyers informed, and maintain accurate records across your ERP and Shopify storefronts.
+
+## The Order Lifecycle
+
+When a buyer submits an order through a catalog link, or when a sales rep creates one manually, Keystone begins tracking that order immediately as a **Pending Order**. Brand admins or reps then review and approve it, which converts it into a **Draft Order** in Shopify. Approving the draft advances it to a **Sales Order** — the active fulfillment record. Once goods ship, Keystone tracks the shipment, and your ERP (NetSuite or QuickBooks) syncs the resulting **Invoice** back into Keystone automatically.
+
+```
+Buyer submits catalog order  →  Pending Order (validated, awaiting approval)
+          ↓
+Brand admin or rep approves  →  Draft Order (Shopify draft created)
+          ↓
+Draft Order approved          →  Sales Order (active fulfillment begins)
+          ↓
+Sales Order fulfilled         →  Shipment tracked in Keystone
+          ↓
+ERP sync                      →  Invoice appears in Keystone
+```
+
+## Order Stages at a Glance
+
+<CardGroup cols={2}>
+  <Card title="Draft Orders" icon="file-pen" href="/features/draft-orders">
+    Orders awaiting your review. You can edit line items, pricing, and ship windows before approving or declining. Approval triggers a confirmation email to the buyer and creates a Shopify order.
+  </Card>
+  <Card title="Sales Orders" icon="truck" href="/features/sales-orders">
+    Approved orders in active fulfillment. Sales orders are read-only and display real-time status, line items, ship dates, and fulfillment progress synced from Shopify.
+  </Card>
+  <Card title="Invoices" icon="receipt" href="/features/invoices">
+    Financial records synced automatically from NetSuite or QuickBooks. Filter by status — open, paid, or overdue — and access PDF copies directly from your connected ERP.
+  </Card>
+  <Card title="Returns" icon="rotate-left" href="/features/returns">
+    Buyer or rep-initiated return requests that flow through a structured approval process. Credit memos are generated automatically once a return is processed.
+  </Card>
+</CardGroup>
+
+## Order Statuses
+
+Each stage in the lifecycle carries its own set of statuses. The table below summarizes what you'll see across the orders section of Keystone.
+
+| Stage | Status | What it means |
+|---|---|---|
+| Draft Order | Active | Awaiting brand admin review and approval |
+| Draft Order | Declined | Rejected by the brand; buyer notified via email |
+| Sales Order | Open | Approved and sent to Shopify for fulfillment |
+| Sales Order | Partially Fulfilled | Some line items have shipped |
+| Sales Order | Fulfilled | All line items have shipped |
+| Sales Order | Cancelled | Order was cancelled after approval |
+| Invoice | Open | Invoice issued but not yet paid |
+| Invoice | Paid | Payment received and recorded in the ERP |
+| Invoice | Overdue | Due date has passed without payment |
+| Return | Submitted | Return request received, pending brand review |
+| Return | Approved | Brand approved the return; awaiting goods receipt |
+| Return | Rejected | Return request denied |
+| Return | Received | Goods received by the brand |
+| Return | Offset / Credit | Credit memo issued and applied |
+
+## Navigating the Orders Section
+
+The orders section lives in the left sidebar under **Orders**. Each sub-section — Draft Orders, Sales Orders, Invoices, and Returns — has its own list view with filters, search, and export tools. Click any row to open the detail view for that record.
+
+<Tip>
+  Use the search bar at the top of each list to find orders by account name, PO number, or sales rep. Filters for status and date range let you quickly narrow down large datasets.
+</Tip>
+
+<Note>
+  Invoices are read-only in Keystone — they reflect whatever your ERP has on record. To update an invoice amount or status, make the change in NetSuite or QuickBooks and wait for the next sync.
+</Note>

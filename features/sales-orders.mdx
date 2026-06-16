@@ -1,0 +1,85 @@
+---
+title: "Track Fulfillment Status on Your Sales Orders"
+sidebarTitle: "Sales Orders"
+description: "View all approved orders in active fulfillment, track shipment status by line item, filter by rep or date range, and export order data to CSV."
+---
+
+Sales orders are approved orders that have moved from draft review into active Shopify fulfillment. Once a draft order is approved, it becomes a sales order and remains the authoritative record of that transaction throughout the fulfillment cycle. Sales orders are read-only — edits to pricing or quantities happen before approval, at the draft stage. Here you focus on tracking progress: which orders have shipped, which are partially fulfilled, and which are still open.
+
+Navigate to **Orders → Sales Orders** in the sidebar to view your full order history.
+
+## What a Sales Order Shows
+
+Each sales order record includes the following information:
+
+- **Order Name** — the Shopify order identifier (e.g., `#1042`)
+- **Account** — the buyer company linked to the order
+- **PO Number** — the buyer's purchase order reference
+- **Order ID** — an internal or NuOrder-sourced order reference number
+- **Order Date** — when the order was originally placed
+- **Ship Start / Ship End** — the agreed fulfillment window
+- **Amount** — the total order value in the order currency
+- **Status** — the current fulfillment state of the order
+
+## Order Statuses
+
+| Status | What it means |
+|---|---|
+| **Open** | Order confirmed in Shopify; fulfillment has not yet begun |
+| **Partially Fulfilled** | Some line items have shipped; others are still pending |
+| **Fulfilled** | All line items have shipped |
+| **Cancelled** | The order was cancelled after approval |
+
+## Finding a Sales Order
+
+Use the filter bar at the top of the Sales Orders list to locate specific orders:
+
+- **Search** — enter an order name, account name, PO number, or order ID
+- **Status filter** — show only open, partially fulfilled, fulfilled, or cancelled orders
+- **Sales Rep filter** *(brand admins only)* — limit results to orders managed by a specific rep
+- **Date range** — filter by order date using a start and end date picker
+- **Sort options** — order by newest, oldest, highest amount, lowest amount, or by ship start/end date (earliest or latest)
+
+The list is paginated server-side. Use the pagination controls at the bottom to move between pages or adjust how many records appear per page (10, 25, 50, or 100).
+
+<Tip>
+  Sort by **Ship Start (Earliest)** to surface orders with the most imminent ship windows — useful when prioritizing fulfillment or following up with your 3PL.
+</Tip>
+
+## Viewing Order Details
+
+Click **View** on any row, or click the order name link, to open the full sales order detail page. The detail view shows:
+
+- All line items with SKU, quantity, and pricing
+- Fulfillment status per line item
+- Ship dates and tracking information (when available)
+- Account and buyer contact information
+- Links to the associated Shopify order
+
+## Exporting Sales Orders
+
+To export your filtered order list to CSV, click **Export** in the top-right corner of the Sales Orders page. The export fetches all matching records — not just the current page — and downloads a CSV file with the following columns:
+
+| Column | Description |
+|---|---|
+| Order Name | Shopify order identifier |
+| Account | Buyer company name |
+| PO # | Purchase order number |
+| Order ID | Internal or NuOrder order reference |
+| Order Date | Date the order was placed |
+| Amount | Order total |
+| Status | Fulfillment status |
+| Ship Start | Start of the fulfillment window |
+| Ship End | End of the fulfillment window |
+| Rep *(brand admins only)* | Assigned sales rep |
+
+The exported file is named with today's date for easy filing: `sales_orders_export_YYYY-MM-DD.csv`.
+
+<Note>
+  The **Export** button is disabled if no orders match your current filters, or while the list is loading. Apply filters first, then export the narrowed-down results.
+</Note>
+
+## Related Pages
+
+- [Invoices](/features/invoices) — view and manage invoices synced from your ERP, including payment status, PDF access, and due dates
+- [Returns](/features/returns) — submit and manage return requests linked to fulfilled sales orders
